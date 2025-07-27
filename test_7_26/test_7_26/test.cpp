@@ -1,20 +1,62 @@
 ﻿#include<iostream>
 using namespace std;
 
+//int main()
+//{
+//	int a = 10;
+//	//给a取别名
+//	int& b = a;
+//	int& c = a;
+//	//给别名取别名
+//	int& d = c;
+//
+//	++d;
+//
+//	cout << a << endl;
+//	cout << b << endl;
+//	cout << c << endl;
+//	cout << d << endl;
+//
+//	return 0;
+//}
+
+//int main()
+//{
+//	int a = 10;
+//	//给a取别名
+//	int& b = a;
+//
+//	int c = 20;
+//	b = c;
+//
+//
+//	cout << a << endl;
+//	cout << b << endl;
+//	cout << c << endl;
+//
+//	return 0;
+//}
+
+//int main()
+//{
+//	int a = 10;
+//	cin >> a;
+//	cout << a;
+//	return  0;
+//}
+
+#include <iostream>
+using namespace std;
+
+void Func(int a = 0)
+{
+	cout << a << endl;
+}
 
 int main()
 {
-	int a = 0;
-	// 引⽤：b和c是a的别名 
-	int& b = a;
-	int& c = a;
-	// 也可以给别名b取别名，d相当于还是a的别名 
-	int& d = b;
-	++d;
-	// 这⾥取地址我们看到是⼀样的 
-	cout << &a << endl;
-	cout << &b << endl;
-	cout << &c << endl;
-	cout << &d << endl;
+	Func(); //没有传参时，使用参数的默认值
+	Func(10); //传参时，使用指定的实参
+
 	return 0;
 }
