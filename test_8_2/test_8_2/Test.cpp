@@ -1,28 +1,45 @@
+﻿#include<iostream>
+using namespace std;
+
 #include<iostream>
 using namespace std;
 
-bool Date::CheckDate() const
+// 计算⼀下A/B/C实例化的对象是多大？ 
+class A
 {
-	if (_month < 1 || _month > 12
-		|| _day < 1 || _day > GetMonthDay(_year, _month))
+public:
+	void Print()
 	{
-		return false;
+		cout << _ch << endl;
 	}
-	else
-	{
-		return true;
-	}
-}
 
-Date::Date(int year, int month, int day)
+private:
+	char _ch;
+	char _i;
+};
+
+class B
 {
-	_year = year;
-	_month = month;
-	_day = day;
-
-	if (!CheckDate())
+public:
+	void Print()
 	{
-		cout << "�Ƿ�����:";
-		Print();
+		//...
 	}
+};
+
+class C
+{
+
+};
+
+int main()
+{
+	A a;
+	B b;
+	C c;
+	cout << sizeof(a) << endl;
+	cout << sizeof(b) << endl;
+	cout << sizeof(c) << endl;
+
+	return 0;
 }
