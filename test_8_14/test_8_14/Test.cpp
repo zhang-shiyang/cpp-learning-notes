@@ -16,31 +16,31 @@ using namespace std;
 
 //int main()
 //{
-//	string s1;
-//	string s2("hello world!");
-//	string s3(s2);
+//	string s1;//空字符串
+//	string s2("hello world");//构造函数
+//	string s3(s2);//拷贝构造
 //	
 //	cout << s1 << endl;
 //	cout << s2 << endl;
 //	cout << s3 << endl;
 //
-//	//cin >> s1;
-//	//cout << s1 << endl;
+//	//cin >> s1;//输入
+//	//cout << s1 << endl;//输出
 //
-//	string s4(s2, 6, 15);
+//	string s4(s2, 6, 15);//从第6位向后拷贝15个字符
 //	cout << s4 << endl;
 //
-//	string s5(s2, 6);
+//	string s5(s2, 6);//从第6位向后拷贝全部
 //	cout << s5 << endl;
 //
-//	string s6("hello world", 5);
+//	string s6("hello world", 5);//构造前5个字符
 //	cout << s6 << endl;
 //
-//	string s7(10, 'X');
+//	string s7(10, 'X');//构造10个X字符
 //	cout << s7 << endl;
 //
-//	s6[0] = 'x';
-//	cout << s6 << endl;
+//	//s6[0] = 'x';
+//	//cout << s6 << endl;
 //	return 0;
 //}
 
@@ -143,18 +143,31 @@ void TestPushBack()
 	}
 }
 
-void test_string3()
-{
-	string s2("hello world");
-	cout << s2.length() << endl;//老版
-	cout << s2.size() << endl;//新版
-	cout << s2.max_size() << endl;
-	cout << s2.capacity() << endl;//容量
-	
-	string s3("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
-	cout << sizeof(s2) << endl;
-	cout << sizeof(s3) << endl;
-}
+//void test_string3()
+//{
+//	string s2("hello world");
+//	cout << s2.length() << endl;//老
+//	cout << s2.size() << endl;//新
+//	cout << s2.max_size() << endl;//字符串最大长度
+//	cout << s2.capacity() << endl << endl;//容量
+//
+//	s2.resize(20);
+//	s2.reserve(40);
+//	cout << s2.size() << endl;
+//	cout << s2.capacity() << endl << endl;
+//
+//	s2.clear();
+//	cout << s2.size() << endl;
+//	cout << s2.capacity() << endl << endl;
+//
+//	cout << s2.empty() << endl;
+//
+//
+//	
+//	//string s3("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
+//	//cout << sizeof(s2) << endl;
+//	//cout << sizeof(s3) << endl;
+//}
 
 void test_string4()
 {
@@ -183,11 +196,33 @@ void test_string4()
 //	//test_string1();
 //	//test_string2();
 //	//TestPushBack();
-//    //test_string3();
-//	test_string4();
+//    test_string3();
+//	//test_string4();
 //
 //	return 0;
 //}
+
+int main()
+{
+	string s2("hello world");
+	cout << s2.length() << endl;//字符串长度->(老)
+	cout << s2.size() << endl;//字符串长度->(新)
+	cout << s2.max_size() << endl;//字符串最大长度
+	cout << s2.capacity() << endl << endl;//容量
+
+	s2.resize(20);//修改字符串长度
+	s2.reserve(40);//修改容量
+	cout << s2.size() << endl;
+	cout << s2.capacity() << endl << endl;
+
+	s2.clear();//清空字符
+	cout << s2.size() << endl;
+	cout << s2.capacity() << endl << endl;
+
+	cout << s2.empty() << endl;//检查字符串是否为空
+
+	return 0;
+}
 
 //不能做参数
 //void func0(auto = 0)//err
@@ -242,32 +277,30 @@ void test_string4()
 //}
 
 
-int main()
-{
-	int array[] = { 1,2,3,4,5 };
-	//C++98的遍历
-	for (int i = 0; i < sizeof(array) / sizeof(array[0]); ++i)
-	{
-		array[i] *= 2;
-	}
-	for (int i = 0; i < sizeof(array) / sizeof(array[0]); ++i)
-	{
-		cout << array[i] << " ";
-	}
-
-	cout << endl;
-
-	//C++11的遍历
-	for (auto& e : array)
-		e *= 2;
-
-	for (auto e : array)
-		cout << e << " ";
-
-	return 0;
-}
-
-
+//int main()
+//{
+//	int array[] = { 1,2,3,4,5 };
+//	//C++98的遍历
+//	for (int i = 0; i < sizeof(array) / sizeof(array[0]); ++i)
+//	{
+//		array[i] *= 2;
+//	}
+//	for (int i = 0; i < sizeof(array) / sizeof(array[0]); ++i)
+//	{
+//		cout << array[i] << " ";
+//	}
+//
+//	cout << endl;
+//
+//	//C++11的遍历
+//	for (auto& e : array)
+//		e *= 2;
+//
+//	for (auto e : array)
+//		cout << e << " ";
+//
+//	return 0;
+//}
 
 
 //int main()
