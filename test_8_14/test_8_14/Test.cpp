@@ -202,27 +202,27 @@ void test_string4()
 //	return 0;
 //}
 
-int main()
-{
-	string s2("hello world");
-	cout << s2.length() << endl;//字符串长度->(老)
-	cout << s2.size() << endl;//字符串长度->(新)
-	cout << s2.max_size() << endl;//字符串最大长度
-	cout << s2.capacity() << endl << endl;//容量
-
-	s2.resize(20);//修改字符串长度
-	s2.reserve(40);//修改容量
-	cout << s2.size() << endl;
-	cout << s2.capacity() << endl << endl;
-
-	s2.clear();//清空字符
-	cout << s2.size() << endl;
-	cout << s2.capacity() << endl << endl;
-
-	cout << s2.empty() << endl;//检查字符串是否为空
-
-	return 0;
-}
+//int main()
+//{
+//	string s2("hello world");
+//	cout << s2.length() << endl;//字符串长度->(老)
+//	cout << s2.size() << endl;//字符串长度->(新)
+//	cout << s2.max_size() << endl;//字符串最大长度
+//	cout << s2.capacity() << endl << endl;//容量
+//
+//	s2.resize(20);//修改字符串长度
+//	s2.reserve(40);//修改容量
+//	cout << s2.size() << endl;
+//	cout << s2.capacity() << endl << endl;
+//
+//	s2.clear();//清空字符
+//	cout << s2.size() << endl;
+//	cout << s2.capacity() << endl << endl;
+//
+//	cout << s2.empty() << endl;//检查字符串是否为空
+//
+//	return 0;
+//}
 
 //不能做参数
 //void func0(auto = 0)//err
@@ -315,4 +315,44 @@ int main()
 //		++lit;
 //	}
 //	cout << endl;
+//}
+
+//int main()
+//{
+//	string s1("hello world");
+//
+//	for (size_t i = 0; i < s1.size(); i++)
+//	{
+//		cout << s1[i];//operator[]
+//	}
+//
+//	cout << endl;
+//
+//	//迭代器 begin end 正向遍历
+//	string::iterator it = s1.begin();
+//	while (it != s1.end())
+//	{
+//		cout << *it;
+//		it++;
+//	}
+//
+//	cout << endl;
+//
+//	//rbegin rend 反向遍历
+//	string::reverse_iterator rit = s1.rbegin();
+//	while (rit != s1.rend())
+//	{
+//		cout << *rit;
+//		rit++;
+//	}
+//
+//	cout << endl;
+//
+//	//范围for
+//	for (auto ch : s1)
+//	{
+//		cout << ch;
+//	}
+//
+//	return 0;
 //}
