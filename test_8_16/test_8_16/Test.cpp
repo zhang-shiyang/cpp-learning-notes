@@ -70,3 +70,47 @@
 //
 //	return 0;
 //}
+
+#include"string.h"
+
+namespace zsy
+{
+	void test1()
+	{
+		string s1("hello world");
+		cout << s1.capacity() << endl;
+
+		s1.reserve(30);
+		cout << s1.capacity() << endl;
+
+		s1.push_back('x');
+		cout << s1.c_str() << endl;
+
+		s1.append("yyyy");
+		cout << s1.c_str() << endl;
+
+		s1 += 'a';
+		s1 += "bbb";
+		cout << s1.c_str() << endl;
+	}
+
+	void test2()
+	{
+		string s2("hello world");
+
+		s2.insert(0, 'x');
+		s2.insert(1, "yyy");
+		cout << s2.c_str() << endl;
+
+		s2.erase(0,5);
+		cout << s2.c_str() << endl;
+	}
+}
+
+int main()
+{
+	//zsy::test1();
+	zsy::test2();
+
+	return 0;
+}
