@@ -141,5 +141,117 @@ namespace zsy
 		return npos;
 	}
 
+	size_t string::find(const char* str, size_t pos)
+	{
+		//断言
+		assert(pos < _size);
+
+		const char* ptr = strstr(_str + pos, str);
+		if (nullptr == ptr)
+		{
+			return npos;
+		}
+		else
+		{
+			return ptr - _str;
+		}
+	}
+
+	string string::substr(size_t pos, size_t len)
+	{
+		//断言
+		assert(pos < _size);
+
+		//如果len过长，更新len
+		if (len > _size - pos)
+		{
+			len = _size - pos;
+		}
+
+		string sub;
+		sub.reserve(len);
+		for (size_t i = 0; i < len; i++)
+		{
+			sub += _str[pos + i];
+		}
+
+		return sub;//这里会造成浅拷贝 需要写拷贝构造函数才能进行深拷贝
+	}
+
+
+	bool operator==(const string& s1, const string& s2)
+	{
+		return strcmp(s1.c_str(), s2.c_str()) == 0;
+	}
+
+	bool operator<(const string& s1, const string& s2)
+	{
+		return strcmp(s1.c_str(), s2.c_str()) < 0;
+	}
+
+	bool operator<=(const string& s1, const string& s2)
+	{
+		return s1 < s2 || s1 == s2;
+	}
+
+	bool operator>(const string& s1, const string& s2)
+	{
+		return !(s1 <= s2);
+	}
+
+	bool operator>=(const string& s1, const string& s2)
+	{
+		return !(s1 < s2);
+	}
+
+	bool operator!=(const string& s1, const string& s2)
+	{
+		return !(s1 == s2);
+	}
+
+	ostream& operator<<(ostream& out, const string& s)
+	{
+		for (auto ch : s)
+		{
+			out << ch;
+		}
+
+		return out;
+	}
+
+	istream& operator>>(istream& in, string& s)
+	{
+		s.clear();
+
+		//创建缓冲区
+		const int N = 256;
+		char buff[N];
+		int i = 0;
+
+		char ch;
+		ch = in.get();//读取所有字符  使用in>>ch会跳过空白字符
+		while (ch != ' ' && ch != '\n')
+		{
+			buff[i++] = ch;//将字符存入缓冲区
+
+			if (i == N - 1)//缓冲区存满
+			{
+				buff[i] = '\0';//添加终止符
+				s += buff;//将缓冲区内容追加到s中
+
+				i = 0;//重置缓冲区
+			}
+			ch = in.get();
+		}
+
+		//循环结束，缓冲区还有未处理的字符
+		if (i > 0)
+		{
+			buff[i] = '\0';//添加终止符
+			s += buff;
+		}
+
+		return in;
+	}
 
 }
