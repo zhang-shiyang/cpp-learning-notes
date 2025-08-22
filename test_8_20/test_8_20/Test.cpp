@@ -185,6 +185,8 @@
 //	return 0;
 //}
 
+
+
 #include"vector.h"
 
 namespace zsy
@@ -266,16 +268,243 @@ namespace zsy
 		print_container(v1);
 	}
 
+	//迭代器失效问题
+	void test6()
+	{
+		vector<int> v;
+		v.push_back(1);
+		v.push_back(2);
+		v.push_back(3);
+		v.push_back(4);
+		print_vector(v);
+
+		int x;
+		cin >> x;
+		auto p = find(v.begin(), v.end(), x);
+		if (p != v.end())
+		{
+			//insert以后p就失效了，要访问就要更新这个失效的迭代器的值
+			//v.insert(p, 40);
+			//(*p) *= 10;
+
+			//更新p
+			p = v.insert(p, 40);
+			(*(p + 1)) *= 10;
+		}
+		print_vector(v);
+ 	}
+
+	void test7()
+	{
+		vector<int> v;
+		v.push_back(1);
+		v.push_back(2);
+		v.push_back(3);
+		v.push_back(4);
+		print_vector(v);
+
+		int x = 0;
+		cin >> x;
+		vector<int>::iterator pos = find(v.begin(), v.end(), x);//使用find查找3所在位置的iterator
+		if (pos != v.end())
+		{
+			//v.erase(pos);
+			//cout << *pos << endl;
+
+			//更新pos
+			pos = v.erase(pos);
+			cout << *pos << endl;
+		}
+	}
+
 }
 
-//main函数要定义在全局
+
 int main()
 {
-	//zsy:: test1();
-	//zsy::test2();
-	//zsy::test3();
-	//zsy::test4();
-	zsy::test5();
+	vector<string> v;
+	v.push_back("1111");
+	v.push_back("2222");
+	v.push_back("3333");
 
+	zsy::print_container(v);
 	return 0;
 }
+
+//int main()
+//{
+//	bite::vector<bite::string> v;
+//	v.push_back("1111");
+//	v.push_back("2222");
+//	v.push_back("3333");
+//
+//	return 0;
+//}
+
+//main函数要定义在全局
+//int main()
+//{
+//	//zsy:: test1();
+//	//zsy::test2();
+//	//zsy::test3();
+//	//zsy::test4();
+//	//zsy::test5();
+//	//zsy::test6();
+//	zsy::test7();
+//	return 0;
+//}
+
+
+//int main()
+//{
+//	
+//	int a[] = { 1, 2, 3, 4 };
+//	vector<int> v(a, a + sizeof(a) / sizeof(int));
+//    //使用find查找3所在位置的iterator
+//	vector<int>::iterator pos = find(v.begin(), v.end(), 3);
+//	//删除pos位置的数据,导致pos迭代器失效。
+//	v.erase(pos);
+//	cout << *pos << endl; // 此处会导致非法访问
+//	return 0;
+//}
+
+
+
+//void test1()
+//{
+//	vector<int> v{ 1,2,3,4,4,5 };
+//	auto it = v.begin();
+//	while (it != v.end())
+//	{
+//		if (*it % 2 == 0)
+//			v.erase(it);
+//		++it;
+//	}
+//
+//	for (auto e : v)
+//	{
+//		cout << e << " ";
+//	}
+//	cout << endl;
+//}
+//
+//void test2()
+//{
+//	vector<int> v{ 1,2,3,4,4,5 };
+//	auto it = v.begin();
+//	while (it != v.end())
+//	{
+//		if (*it % 2 == 0)
+//			it = v.erase(it);
+//		else
+//			++it;
+//	}
+//
+//	for (auto e : v)
+//	{
+//		cout << e << " ";
+//	}
+//	cout << endl;
+//}
+//
+//int main()
+//{
+//	//test1();
+//	test2();
+//
+//	return 0;
+//}
+
+
+//#include <string>
+//void TestString()
+//{
+//	string s("hello");
+//	auto it = s.begin();
+//
+//	//s.resize(20, 'x');//扩容之后，it指向之前旧空间已经被释放了，该迭代器就失效了
+//	while (it != s.end())
+//	{
+//		cout << *it;
+//		++it;
+//	}
+//	cout << endl;
+//
+//	it = s.begin();
+//	while (it != s.end())
+//	{
+//		//s.erase(it);//删除后未更新it，导致it失效
+//		it = s.erase(it);
+//	}
+//}
+//
+//int main()
+//{
+//
+//	TestString();
+//	return 0;
+//}
+
+
+
+//vector<int>
+//class vector
+//{
+//	int& operator[](int i)
+//	{
+//		assert(i < _size);
+//
+//		return _a[i];
+//	}
+//
+//private:
+//	int* _a;
+//	size_t _size;
+//	size_t _capacity;
+//};
+//
+////vector<vector<int>>
+//class vector
+//{
+//	vector<int>& operator[](int i)
+//	{
+//		assert(i < _size);
+//
+//		return _a[i];
+//	}
+//
+//private:
+//	vector<int>* _a;
+//	size_t _size;
+//	size_t _capacity;
+//};
+//
+////二维数组
+//vector<int> v(5, 1);
+//vector<vector<int>> vv(10, v);
+//vv[2][1] = 2;
+
+
+class Solution {
+public:
+	vector<vector<int>> generate(int numRows)
+	{
+		vector<vector<int>> vv(numRows);
+		//先全部初始化为1
+		for (size_t i = 0; i < numRows; i++)
+		{
+			//为每行开空间
+			vv[i].resize(i + 1, 1);
+		}
+		//从第3行开始处理其他位置
+		for (size_t i = 2; i < vv.size(); i++)
+		{
+			for (size_t j = 1; j < vv[i].size() - 1; j++)
+			{
+				vv[i][j] = vv[i - 1][j - 1] + vv[i - 1][j];
+			}
+		}
+
+		return vv;
+	}
+};

@@ -2,6 +2,7 @@
 #include<iostream>
 #include<vector>
 #include<list>
+#include<string>
 #include<assert.h>
 using namespace std;
 
@@ -221,7 +222,7 @@ namespace zsy
 			return pos;
 		}
 
-		void erase(iterator pos)
+		iterator erase(iterator pos)
 		{
 			assert(pos >= _start && pos < _finish);
 
@@ -233,6 +234,8 @@ namespace zsy
 			}
 
 			--_finish;
+
+			return pos;
 		}
 
 
