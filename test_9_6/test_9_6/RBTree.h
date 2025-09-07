@@ -1,3 +1,6 @@
+#pragma once
+#include <utility>
+
 enum Colour
 {
 	RED,
@@ -18,6 +21,7 @@ struct RBTreeNode
 		,_left(nullptr)
 		,_right(nullptr)
 		,_parent(nullptr)
+		,_col(RED) //初始化颜色为红色
 	{}
 };
 
@@ -37,12 +41,71 @@ struct RBTreeIterator
 
 	Self operator++()
 	{
+		//右不为空，下一个访问右子树最小节点
+		if (_node->_right)
+		{
+			Node* min = _node->_right;
+			while (min->_left)
+			{
+				min = min->_left;
+			}
 
+			_node = min;
+		}
+		else //右为空，下一个访问孩子是父亲左的那个祖先
+		{
+			Node* cur = _node;
+			Node* parent = cur->_parent;
+			//向上更新找到祖先
+			while (parent && cur == parent->_right) 
+			{
+				cur = parent;
+				parent = cur->_parent;
+			}
+
+			_node = parent;
+		}
+
+		return *this;
 	}
 
 	Self operator--()
 	{
+		//特殊处理 --end()，找整棵树的最右节点
+		if (_node == nullptr)
+		{
+			Node* rightMost = _root;
+			while (rightMost && rightMost->_right)
+			{
+				rightMost = rightMost->_right;
+			}
 
+			_node = rightMost;
+		}
+		else if (_node->_left) //左子树不为空，找左子树的最右节点
+		{
+			Node* rightMost = _node->_left;
+			while (rightMost->_right)
+			{
+				rightMost = rightMost->_right;
+			}
+
+			_node = rightMost;
+		}
+		else //左子树为空，找孩子是父亲右子树的祖先
+		{
+			Node* cur = _node;
+			Node* parent = cur->_parent;
+			while (parent && cur == parent->_left)
+			{
+				cur = parent;
+				parent = cur->_parent;
+			}
+
+			_node = parent;
+		}
+
+		return *this;
 	}
 
 	Ref operator*()
@@ -71,48 +134,80 @@ class RBTree
 {
 	typedef RBTreeNode<T> Node;
 public:
-	typedef RBTreeIterator<T, T&, T*> Iterator;
-	typedef RBTreeIterator<T, const T&, const T*> ConstIterator;
+	typedef typename RBTreeIterator<T, T&, T*> Iterator; //typename关键字显式声明为 “类型”
+	typedef typename RBTreeIterator<T, const T&, const T*> ConstIterator;
 
-	Iteraror
+	Iterator Begin() //找整棵树最左节点
+	{
+		Node* cur = _root;
+		while (cur && cur->_left)
+		{
+			cur = cur->_left;
+		}
 
+		return Iterator(cur, _root);
+	}
 
-	bool Insert(const T kv)
+	Iterator End()
+	{
+		return Iterator(nullptr, _root);
+	}
+
+	ConstIterator Begin() const
+	{
+		Node* cur = _root;
+		while (cur && cur->_left)
+		{
+			cur = cur->_left;
+		}
+
+		return ConstIterator(cur, _root);
+	}
+
+	ConstIterator End() const
+	{
+		return ConstIterator(nullptr, _root);
+	}
+
+	pair<Iterator,bool> Insert(const T& data)
 	{
 		//插入
 		if (_root == nullptr)
 		{
-			_root = new Node(kv);
+			_root = new Node(data);
 			_root->_col = BLACK;//根节点为黑色
 
-			return true;
+			//pair<Iterator, bool>(Iterator(_root, _root), true);
+			return { Iterator(_root,_root),true };
 		}
 
+		KeyOfT kot;//仿函数
 		Node* parent = nullptr;
 		Node* cur = _root;
 		while (cur)
 		{
-			if (kv.first > cur->_kv.first)
+			if (kot(data) > kot(cur->_data))
 			{
 				parent = cur;
 				cur = cur->_right;
 			}
-			else if (kv.first < cur->_kv.first)
+			else if (kot(data) < kot(cur->_data))
 			{
 				parent = cur;
 				cur = cur->_left;
 			}
 			else
 			{
-				return false;
+				return { Iterator(cur,_root),false };
 			}
 		}
 
-		cur = new Node(kv);
+		cur = new Node(data);
+		Node* newnode = cur;
 		cur->_col = RED;//只能插入红色节点
 
 		//链接父节点
-		if (kv.first > parent->_kv.first)
+		if (kot(data) > kot(parent->_data))
 		{
 			parent->_right = cur;
 		}
@@ -212,7 +307,7 @@ public:
 		//走到根了，根置为黑
 		_root->_col = BLACK;
 
-		return true;
+		return { Iterator(newnode,_root),true };
 	}
 
 	void RotateR(Node* parent)
@@ -285,13 +380,14 @@ public:
 	Node* Find(const K& key)
 	{
 		Node* cur = _root;
+		KeyOfT kot;
 		while (cur)
 		{
-			if (key > cur->_kv.first)
+			if (key > kot(cur->_data))
 			{
 				cur = cur->_right;
 			}
-			else if (key < cur->_kv.first)
+			else if (key < kot(cur->_data))
 			{
 				cur = cur->_left;
 			}
@@ -302,40 +398,6 @@ public:
 		}
 
 		return nullptr;
-	}
-
-	bool IsBalance()
-	{
-		if (_root == nullptr)
-		{
-			return true;
-		}
-
-		if (_root->_col == RED)
-		{
-			return false;
-		}
-
-		//参考值
-		int refNum = 0;
-		Node* cur = _root;
-		while (cur)
-		{
-			if (cur->_col == BLACK)
-			{
-				++refNum;
-			}
-			cur = cur->_left;
-		}
-
-		return Check(_root, 0, refNum);
-	}
-
-	void InOrder()
-	{
-		_InOrder(_root);
-
-		cout << endl;
 	}
 
 	int Height()
@@ -349,48 +411,6 @@ public:
 	}
 
 private:
-	bool Check(Node* root, int blackNum, const int refNum)
-	{
-		//前序遍历走到空，意味着一条路径走完
-		if (root == nullptr)
-		{
-			if (refNum != blackNum)
-			{
-				cout << "存在黑色节点数量不相等的路径" << endl;
-				return false;
-			}
-
-			return true;
-		}
-
-		//检查父亲更方便
-		if (root->_col == RED && root->_parent->_col == RED)
-		{
-			cout << "存在连续的红色节点:" << root->_kv.first << endl;
-			return false;
-		}
-
-		if (root->_col == BLACK)
-		{
-			++blackNum;
-		}
-
-		return Check(root->_left, blackNum, refNum)
-			&& Check(root->_right, blackNum, refNum);
-	}
-
-	void _InOrder(Node* root)
-	{
-		if (root == nullptr)
-		{
-			return;
-		}
-
-		_InOrder(root->_left);
-		cout << root->_kv.first << ":" << root->_kv.second << endl;
-		_InOrder(root->_right);
-	}
-
 	int _Height(Node* root)
 	{
 		if (root == nullptr)
