@@ -1,5 +1,4 @@
 #pragma once
-#include <utility>
 
 enum Colour
 {
@@ -134,8 +133,8 @@ class RBTree
 {
 	typedef RBTreeNode<T> Node;
 public:
-	typedef typename RBTreeIterator<T, T&, T*> Iterator; //typename关键字显式声明为 “类型”
-	typedef typename RBTreeIterator<T, const T&, const T*> ConstIterator;
+	typedef  RBTreeIterator<T, T&, T*> Iterator; //typename关键字显式声明为 “类型”
+	typedef  RBTreeIterator<T, const T&, const T*> ConstIterator;
 
 	Iterator Begin() //找整棵树最左节点
 	{
@@ -177,7 +176,7 @@ public:
 			_root = new Node(data);
 			_root->_col = BLACK;//根节点为黑色
 
-			//pair<Iterator, bool>(Iterator(_root, _root), true);
+			//return pair<Iterator, bool>(Iterator(_root, _root), true);
 			return { Iterator(_root,_root),true };
 		}
 
@@ -264,7 +263,7 @@ public:
 					break;
 				}
 			}
-			else//uncle在左边
+			else //uncle在左边
 			{
 				//  g
 				//u   p
@@ -306,7 +305,7 @@ public:
 
 		//走到根了，根置为黑
 		_root->_col = BLACK;
-
+		
 		return { Iterator(newnode,_root),true };
 	}
 
@@ -436,3 +435,5 @@ private:
 private:
 	Node* _root = nullptr;
 };
+
+

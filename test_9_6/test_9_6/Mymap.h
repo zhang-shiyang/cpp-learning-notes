@@ -1,13 +1,12 @@
 #pragma once
-
 #include"RBTree.h"
 
 namespace zsy
 {
-	template<class K>
+	template<class K, class V>
 	class map
 	{
-		struct SetKeyOfT
+		struct MapKeyOfT
 		{
 			const K& operator()(const pair<K,V>& kv)
 			{
@@ -16,8 +15,8 @@ namespace zsy
 		};
 
 	public:
-		typedef typename RBTree<K, const K, SetKeyOfT>::Iterator iterator;
-		typedef typename RBTree<K, const K, SetKeyOfT>::ConstIterator const_iterator;
+		typedef typename RBTree<K, pair<const K, V>, MapKeyOfT>::Iterator iterator;
+		typedef typename RBTree<K, pair<const K, V>, MapKeyOfT>::ConstIterator const_iterator;
 
 		iterator begin()
 		{
@@ -39,12 +38,12 @@ namespace zsy
 			return _t.End();
 		}
 
-		pair<iterator, bool> insert(const K& key)
+		pair<iterator, bool> insert(const pair<K, V>& kv)
 		{
-			return _t.Insert(key);
+			return _t.Insert(kv);
 		}
 
 	private:
-		RBTree<K, const K, SetKeyOfT> _t;
+		RBTree<K, pair<const K, V>, MapKeyOfT> _t;
 	};
 }
