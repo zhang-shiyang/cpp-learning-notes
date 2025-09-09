@@ -40,7 +40,7 @@ struct RBTreeIterator
 
 	Self operator++()
 	{
-		//右不为空，下一个访问右子树最小节点
+		//右不为空，下一个访问右子树最左节点（小）
 		if (_node->_right)
 		{
 			Node* min = _node->_right;
@@ -133,10 +133,10 @@ class RBTree
 {
 	typedef RBTreeNode<T> Node;
 public:
-	typedef  RBTreeIterator<T, T&, T*> Iterator; //typename关键字显式声明为 “类型”
+	typedef  RBTreeIterator<T, T&, T*> Iterator; 
 	typedef  RBTreeIterator<T, const T&, const T*> ConstIterator;
 
-	Iterator Begin() //找整棵树最左节点
+	Iterator Begin() //整棵树最左节点
 	{
 		Node* cur = _root;
 		while (cur && cur->_left)
@@ -435,5 +435,3 @@ private:
 private:
 	Node* _root = nullptr;
 };
-
-

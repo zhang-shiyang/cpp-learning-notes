@@ -43,6 +43,12 @@ namespace zsy
 			return _t.Insert(kv);
 		}
 
+		V& operator[](const K& key)
+		{
+			pair<iterator, bool> ret = insert({ key,V() });//尝试插入键值对{key, V()}
+			return ret.first->second;//返回对应值的引用
+		}
+
 	private:
 		RBTree<K, pair<const K, V>, MapKeyOfT> _t;
 	};

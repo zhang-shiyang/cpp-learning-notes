@@ -8,14 +8,14 @@ namespace zsy
 	{
 		struct SetKeyOfT 
 		{
-			const K& operator()(const K& key) //仿函数
+			const K& operator()(const K& key) 
 			{
 				return key;
 			}
 		};
 
 	public:
-		typedef typename RBTree<K, const K, SetKeyOfT>::Iterator iterator;
+		typedef typename RBTree<K, const K, SetKeyOfT>::Iterator iterator; //typename关键字声明Iterator为 “类型”
 		typedef typename RBTree<K, const K, SetKeyOfT>::ConstIterator const_iterator;
 
 		iterator begin()
