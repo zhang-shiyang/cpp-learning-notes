@@ -132,27 +132,167 @@ using namespace std;
 //
 //	return 0;
 //}
+
 #include"HashTable.h"
+//
+//int main()
+//{
+//	int a[] = { 19,30,5,36,13,20,21,12 };
+//	oppen_address::HashTable<int, int> ht;
+//	for (auto e : a)
+//	{
+//		ht.Insert({ e,e });
+//	}
+//	
+//	if (ht.Find(5))
+//	{
+//		cout << "找到了" << endl;
+//	}
+//	else
+//	{
+//		cout << "没有找到" << endl;
+//	}
+//
+//	ht.Erase(20);
+//
+//	if (ht.Find(20))
+//	{
+//		cout << "找到了" << endl;
+//	}
+//	else
+//	{
+//		cout << "没有找到" << endl;
+//	}
+//
+//	oppen_address::HashTable<int, int> ht1(ht);//拷贝构造
+//	if (ht1.Find(5))
+//	{
+//		cout << "找到了" << endl;
+//	}
+//	else
+//	{
+//		cout << "没有找到" << endl;
+//	}
+//
+//
+//	oppen_address::HashTable<int, int> ht2;
+//	ht2 = ht;//赋值
+//	if (ht2.Find(5))
+//	{
+//		cout << "找到了" << endl;
+//	}
+//	else
+//	{
+//		cout << "没有找到" << endl;
+//	}
+//
+//	return 0;
+//}
+
+
+struct Date
+{
+	int _year;
+	int _month;
+	int _day;
+	Date(int year = 1, int month = 1, int day = 1)
+		:_year(year)
+		, _month(month)
+		, _day(day)
+	{}
+
+	bool operator==(const Date& d)
+	{
+		return _year == d._year
+			&& _month == d._month
+			&& _day == d._day;
+	}
+};
+
+struct DateHashFunc
+{
+	size_t operator()(const Date& d)
+	{
+		size_t hash = 0;
+		hash += d._year;
+		hash *= 131;
+
+		hash += d._month;
+		hash *= 131;
+
+		hash += d._day;
+		hash *= 131;
+
+		return hash;
+	}
+};
+
 
 int main()
 {
-	int a[] = { 19,30,5,36,13,20,21,12 };
-	HashTable<int, int> ht;
-	for (auto e : a)
+	const char* a1[] = { "abcd","sort","insert" };
+	oppen_address::HashTable<string, string> ht1;
+	for (auto& e : a1)
 	{
-		ht.Insert({ e,e });
-	}
-	
-	if (ht.Find(5))
-	{
-		cout << "找到了" << endl;
-	}
-	else
-	{
-		cout << "没有找到" << endl;
+		ht1.Insert({ e,e });
 	}
 
-	ht.Erase(20);
+	cout << HashFunc<string>()("abcd") << endl;
+	cout << HashFunc<string>()("bcad") << endl;
+	cout << HashFunc<string>()("aadd") << endl << endl;
+
+	int a2[] = { -19,-30,5,36,13,20,21,12 }; 
+	oppen_address::HashTable<int, int> ht2;
+	for (auto e : a2)
+	{
+		ht2.Insert({ e,e });
+	}
+
+	cout << HashFunc<int>()(-19) << endl;
+
+	//解决日期类的哈希冲突
+	//oppen_address::HashTable<Date, int, DateHashFunc> ht3;
+	//ht3.Insert({ {2024,10,12},1 });
+	//ht3.Insert({ {2024,12,10},1 });
 
 	return 0;
 }
+
+//int main()
+//{
+//	int a2[] = { 19,30,5,36,13,20,21,12,24,96 };
+//	hash_bucket::HashTable<int, int> ht1;
+//	for (auto e : a2)
+//	{
+//		ht1.Insert({ e,e });
+//	}
+//
+//	if (ht1.Find(20))
+//		cout << "找到了" << endl;
+//	else
+//		cout << "没有找到" << endl;
+//
+//	ht1.Erase(20);
+//	if (ht1.Find(20))
+//		cout << "找到了" << endl;
+//	else
+//		cout << "没有找到" << endl;
+//
+//	hash_bucket::HashTable<int, int> ht2(ht1);//拷贝构造
+//	if (ht1.Find(5))
+//		cout << "找到了" << endl;
+//	else
+//		cout << "没有找到" << endl;
+//	
+//	hash_bucket::HashTable<int, int> ht3;
+//	ht3 = ht1;//赋值
+//	if (ht1.Find(5))
+//		cout << "找到了" << endl;
+//	else
+//		cout << "没有找到" << endl;
+//
+//	return 0;
+//}
+//
+
+
