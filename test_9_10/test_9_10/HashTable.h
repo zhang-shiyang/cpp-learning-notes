@@ -80,7 +80,7 @@ namespace oppen_address
 		{
 			_tables.resize(ht._tables.size());
 
-			//2. 深拷贝每个位置的HashData（键值对+状态）
+			//深拷贝每个位置的HashData（键值对+状态）
 			for (size_t i = 0; i < ht._tables.size(); ++i)
 			{
 				_tables[i]._kv = ht._tables[i]._kv;
@@ -124,16 +124,16 @@ namespace oppen_address
 					}
 				}
 
-				_tables.swap(newht._tables);//交换两个表所有内容,不拷贝任何元素(效率极高)
+				_tables.swap(newht._tables);//交换两个表所有内容,不拷贝任何元素
 			}
 
 			Hash hash;
-			size_t hash0 = hash(kv.first) % _tables.size();//计算键值在哈希表中的初始索引位置
+			size_t hash0 = hash(kv.first) % _tables.size();
 			size_t hashi = hash0;
 			size_t i = 1;
 			//int flag = 1;
 
-			//发生哈希冲突
+			//哈希冲突
 			while (_tables[hashi]._state == EXIST)
 			{
 				//线性探测
@@ -234,7 +234,7 @@ namespace hash_bucket
 		typedef HashNode<K, V> Node;
 	public:
 		HashTable()
-			:_tables(11)
+			:_tables(_stl_next_prime(0))
 			, _n(0)
 		{}
 
@@ -289,7 +289,7 @@ namespace hash_bucket
 
 		~HashTable()
 		{
-			//释放每个桶中的链表节点
+			//释放每个桶
 			for (size_t i = 0; i < _tables.size(); ++i)
 			{
 				Node* cur = _tables[i];
@@ -297,6 +297,7 @@ namespace hash_bucket
 				{
 					Node* next = cur->_next;
 					delete cur;
+
 					cur = next;
 				}
 
@@ -306,43 +307,42 @@ namespace hash_bucket
 
 		bool Insert(const pair<K, V>& kv)
 		{
-			//避免重复值插入
-			if (Find(kv.first) != nullptr)
+			if (Find(kv.first))
 			{
 				return false;
 			}
 
+			Hash hash;
+
 			//负载因子=1时扩容
 			if (_n == _tables.size())
 			{
-				vector<Node*> newTable(_tables.size() * 2);
+				vector<Node*> newTable(_stl_next_prime(_tables.size() + 1));
 				for (size_t i = 0; i < _tables.size(); ++i)
 				{
-					Node* cur = _tables[i];//取旧表第i个位置的链表头
+					Node* cur = _tables[i];
 					while (cur)
 					{
 						Node* next = cur->_next;
 						//原数据头插到新表
-						Hash hash;
-						size_t hashi = hash(cur->_kv.first) % newTable.size();//计算当前节点在新表中的索引位置
+						size_t hashi = hash(cur->_kv.first) % newTable.size();
 						cur->_next = newTable[hashi];
 						newTable[hashi] = cur;
 
 						cur = next;
 					}
 
-					_tables[i] = nullptr;//旧表对应链表清空
+					_tables[i] = nullptr;//对应旧表清空
 				}
 
 				_tables.swap(newTable);
 			}
 
-			Hash hash;
 			size_t hashi = hash(kv.first) % _tables.size();
 			//头插
 			Node* newnode = new Node(kv);
-			newnode->_next = _tables[hashi];//新节点的next指向原链表头
-			_tables[hashi] = newnode;//哈希表索引位置指向新节点
+			newnode->_next = _tables[hashi];//新节点指向原链表头
+			_tables[hashi] = newnode;//newnode成为新链表头
 			++_n;
 
 			return true;
@@ -359,6 +359,7 @@ namespace hash_bucket
 				{
 					return cur;
 				}
+
 				cur = cur->_next;
 			}
 
@@ -368,38 +369,41 @@ namespace hash_bucket
 		bool Erase(const K& key)
 		{
 			Hash hash;
-			size_t hashi = hash(key) % _tables.size();//定位桶的位置
+			size_t hashi = hash(key) % _tables.size();
 
-			Node* prev = nullptr;//记录当前节点的前驱节点
-			Node* cur = _tables[hashi];//从链表头开始遍历
+			Node* prev = nullptr;
+			Node* cur = _tables[hashi];
 			while (cur)
 			{
-				if (cur->_kv.first == key)//找到目标节点
+				if (cur->_kv.first == key)
 				{
-					//目标节点是链表的头节点
 					if (prev == nullptr)
 					{
-						_tables[hashi] = cur->_next;//哈希桶直接指向头节点的下一个节点
+						//头节点
+						_tables[hashi] = cur->_next;
 					}
-					//目标节点是中间节点或尾节点
 					else
 					{
-						prev->_next = cur->_next;//前驱节点的next指向当前节点的下一个节点
+						//中间节点
+						prev->_next = cur->_next;
 					}
+
 					delete cur;
 					--_n;
 
 					return true;
 				}
-
-				//未找到则继续遍历：更新前驱和当前节点
-				prev = cur;
-				cur = cur->_next;
+				else
+				{
+					prev = cur;
+					cur = cur->_next;
+				}
 			}
 
-			//节点不存在，删除失败
+			//节点不存在
 			return false;
 		}
+
 	private:
 		vector<Node*> _tables;//指针数组
 		size_t _n = 0;
