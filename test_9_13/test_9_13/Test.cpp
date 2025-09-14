@@ -6,17 +6,6 @@ using namespace std;
 
 namespace zsy
 {
-	void print(const unordered_set<int>& s)
-	{
-		unordered_set<int>::const_iterator it = s.begin();
-		while (it != s.end())
-		{
-			cout << *it << " ";
-			++it;
-		}
-		cout << endl;
-	}
-
 	void test_unordered_set()
 	{
 		int a[] = { 3,11,86,7,88,82,10,5,6,7,6 };
@@ -34,7 +23,6 @@ namespace zsy
 		}
 		cout << endl;
 
-		print(s);
 	}
 
 	void test_unordered_map()

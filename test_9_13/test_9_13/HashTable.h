@@ -1,8 +1,8 @@
-#pragma once
+ï»¿#pragma once
 
 #include<vector>
 
-//·Âº¯Êı: ×ª»»ÎªÎŞ·ûºÅÕûĞÍ
+//ä»¿å‡½æ•°: è½¬æ¢ä¸ºæ— ç¬¦å·æ•´å‹
 template<class K>
 struct HashFunc
 {
@@ -12,13 +12,13 @@ struct HashFunc
 	}
 };
 
-//ÌØ»¯: ½«stringÀà×ª»»ÎªÎŞ·ûºÅÕûĞÍ
+//ç‰¹åŒ–: å°†stringç±»è½¬æ¢ä¸ºæ— ç¬¦å·æ•´å‹
 template<>	
 struct HashFunc<string>
 {
 	size_t operator()(const string& s)
 	{
-		//BKDR¹şÏ£Ëã·¨
+		//BKDRå“ˆå¸Œç®—æ³•
 		size_t hash = 0;
 		for (auto ch : s)
 		{
@@ -30,7 +30,7 @@ struct HashFunc<string>
 	}
 }	;
 
-//ËØÊı±íº¯Êı£ºÓÃÓÚ¹şÏ£±í³õÊ¼»¯ºÍÀ©Èİ£¨È¡´óÓÚnµÄ×îĞ¡ËØÊı£©
+//ç´ æ•°è¡¨å‡½æ•°ï¼šç”¨äºå“ˆå¸Œè¡¨åˆå§‹åŒ–å’Œæ‰©å®¹ï¼ˆå–å¤§äºnçš„æœ€å°ç´ æ•°ï¼‰
 inline unsigned long _stl_next_prime(unsigned long n)
 {
 	static const int _stl_num_primes = 28;
@@ -49,7 +49,7 @@ inline unsigned long _stl_next_prime(unsigned long n)
 }
 
 
-//¹şÏ£Í°
+//å“ˆå¸Œæ¡¶
 namespace hash_bucket
 {
 	template<class T>
@@ -64,7 +64,7 @@ namespace hash_bucket
 		{}
 	};
 
-	//Ç°ÖÃÉùÃ÷
+	//å‰ç½®å£°æ˜
 	template<class K, class T, class KeyOfT, class Hash>
 	class HashTable;
 
@@ -105,12 +105,12 @@ namespace hash_bucket
 
 		Self& operator++()
 		{
-			//µ±Ç°Í°»¹ÓĞÊı¾İ£¬×ßÏÂÒ»¸ö½Úµã
+			//å½“å‰æ¡¶è¿˜æœ‰æ•°æ®ï¼Œèµ°ä¸‹ä¸€ä¸ªèŠ‚ç‚¹
 			if (_node->_next)
 			{
 				_node = _node->_next;
 			}
-			//µ±Ç°Í°×ßÍêÁË£¬ÕÒÏÂÒ»¸ö²»Îª¿ÕµÄÍ°
+			//å½“å‰æ¡¶èµ°å®Œäº†ï¼Œæ‰¾ä¸‹ä¸€ä¸ªä¸ä¸ºç©ºçš„æ¡¶
 			else
 			{
 				KeyOfT kot;
@@ -127,7 +127,7 @@ namespace hash_bucket
 						++hashi;
 				}
 
-				//×ßÍêËùÓĞÍ°£¬end()¸øµÄ¿Õ_node
+				//èµ°å®Œæ‰€æœ‰æ¡¶ï¼Œend()ç»™çš„ç©º_node
 				if (hashi == _ht->_tables.size())
 				{
 					_node = nullptr;
@@ -141,7 +141,7 @@ namespace hash_bucket
 	template<class K, class T, class KeyOfT, class Hash>
 	class HashTable
 	{
-		//ÓÑÔªÉùÃ÷  ÔÊĞí·ÃÎÊstruct HTIterator
+		//å‹å…ƒå£°æ˜  å…è®¸è®¿é—®struct HTIterator
 		template<class K, class T, class Ref, class Ptr, class KeyOfT, class Hash>
 		friend struct HTIterator;
 
@@ -152,11 +152,11 @@ namespace hash_bucket
 
 		Iterator Begin()
 		{
-			//¹şÏ£±íÎª¿Õ
+			//å“ˆå¸Œè¡¨ä¸ºç©º
 			if (_n == 0)
 				return End();
 
-			//ÕÒµÚÒ»¸ö²»Îª¿ÕµÄÍ°
+			//æ‰¾ç¬¬ä¸€ä¸ªä¸ä¸ºç©ºçš„æ¡¶
 			for (size_t i = 0; i < _tables.size(); ++i)
 			{
 				Node* cur = _tables[i];
@@ -166,7 +166,7 @@ namespace hash_bucket
 				}
 			}
 
-			//×ßÍêËùÓĞÍ°
+			//èµ°å®Œæ‰€æœ‰æ¡¶
 			return End();
 		}
 
@@ -205,22 +205,22 @@ namespace hash_bucket
 
 		HashTable(const HashTable& ht)
 		{
-			_tables.resize(ht._tables.size(), nullptr);//³õÊ¼»¯N¸ö¿Õ½Úµã
+			_tables.resize(ht._tables.size(), nullptr);//åˆå§‹åŒ–Nä¸ªç©ºèŠ‚ç‚¹
 			_n = ht._n;
 
-			//±éÀúÔ´¹şÏ£±íµÄÃ¿¸öÍ°£¬½øĞĞÉî¿½±´
+			//éå†æºå“ˆå¸Œè¡¨çš„æ¯ä¸ªæ¡¶ï¼Œè¿›è¡Œæ·±æ‹·è´
 			for (size_t i = 0; i < ht._tables.size(); ++i)
 			{
 				Node* cur = ht._tables[i];
 				Node* newHead = nullptr;
 				Node* tail = nullptr;
 
-				//¿½±´Á´±íÖĞµÄÃ¿¸ö½Úµã
+				//æ‹·è´é“¾è¡¨ä¸­çš„æ¯ä¸ªèŠ‚ç‚¹
 				while (cur)
 				{
-					Node* newnode = new Node(cur->_data); //Éî¿½±´½Úµã
+					Node* newnode = new Node(cur->_data); //æ·±æ‹·è´èŠ‚ç‚¹
 
-					//Î²²å
+					//å°¾æ’
 					if (newHead == nullptr)
 					{
 						newHead = newnode;
@@ -235,7 +235,7 @@ namespace hash_bucket
 					cur = cur->_next;
 				}
 
-				_tables[i] = newHead;//½«ĞÂÁ´±íÍ·Ö¸Õë´æÈëµ±Ç°¹şÏ£±í
+				_tables[i] = newHead;//å°†æ–°é“¾è¡¨å¤´æŒ‡é’ˆå­˜å…¥å½“å‰å“ˆå¸Œè¡¨
 			}
 		}
 
@@ -254,7 +254,7 @@ namespace hash_bucket
 
 		~HashTable()
 		{
-			//ÊÍ·ÅÃ¿¸öÍ°
+			//é‡Šæ”¾æ¯ä¸ªæ¡¶
 			for (size_t i = 0; i < _tables.size(); ++i)
 			{
 				Node* cur = _tables[i];
@@ -272,7 +272,7 @@ namespace hash_bucket
 
 		pair<Iterator,bool> Insert(const T& data)
 		{
-			//±ÜÃâÖØ¸´Öµ²åÈë	
+			//é¿å…é‡å¤å€¼æ’å…¥	
 			KeyOfT kot;
 			Iterator it = Find(kot(data));
 			if (it != End())
@@ -280,17 +280,17 @@ namespace hash_bucket
 
 			Hash hash;
 
-			//¸ºÔØÒò×Ó=1Ê±À©Èİ
+			//è´Ÿè½½å› å­=1æ—¶æ‰©å®¹
 			if (_n == _tables.size())
 			{
-				vector<Node*> newTable(_stl_next_prime(_tables.size() + 1));
+				vector<Node*> newTable(_stl_next_prime(_tables.size() + 1),nullptr);
 				for (size_t i = 0; i < _tables.size(); ++i)
 				{
 					Node* cur = _tables[i];
 					while (cur)
 					{
 						Node* next = cur->_next;
-						//Ô­Êı¾İÍ·²åµ½ĞÂ±í
+						//åŸæ•°æ®å¤´æ’åˆ°æ–°è¡¨
 						size_t hashi = hash(kot(cur->_data)) % newTable.size();
 						cur->_next = newTable[hashi];
 						newTable[hashi] = cur;
@@ -298,21 +298,22 @@ namespace hash_bucket
 						cur = next;
 					}
 
-					_tables[i] = nullptr;//¶ÔÓ¦¾É±íÇå¿Õ
+					_tables[i] = nullptr;//å¯¹åº”æ—§è¡¨æ¸…ç©º
 				}
 
 				_tables.swap(newTable);
 			}
 
 			size_t hashi = hash(kot(data)) % _tables.size();
-			//Í·²å
+			//å¤´æ’
 			Node* newnode = new Node(data);
-			newnode->_next = _tables[hashi];//ĞÂ½ÚµãÖ¸ÏòÔ­Á´±íÍ·
-			_tables[hashi] = newnode;//newnode³ÉÎªĞÂÁ´±íÍ·
+			newnode->_next = _tables[hashi];//æ–°èŠ‚ç‚¹æŒ‡å‘åŸé“¾è¡¨å¤´
+			_tables[hashi] = newnode;//newnodeæˆä¸ºæ–°é“¾è¡¨å¤´
 			++_n;
 
 			return { Iterator(newnode,this),true };
 		}
+
 
 		Iterator Find(const K& key) 
 		{
@@ -345,12 +346,12 @@ namespace hash_bucket
 			{
 				if (kot(cur->_data) == key)
 				{
-					//Í·½Úµã
+					//å¤´èŠ‚ç‚¹
 					if (prev == nullptr)
 					{
 						_tables[hashi] = cur->_next;
 					}
-					//ÖĞ¼ä½Úµã
+					//ä¸­é—´èŠ‚ç‚¹
 					else
 					{
 						prev->_next = cur->_next;
@@ -368,12 +369,14 @@ namespace hash_bucket
 				}
 			}
 
-			//½Úµã²»´æÔÚ
+			//èŠ‚ç‚¹ä¸å­˜åœ¨
 			return false;
 		}
 
 	private:
-		vector<Node*> _tables;//Ö¸ÕëÊı×é
+		vector<Node*> _tables;//æŒ‡é’ˆæ•°ç»„
 		size_t _n = 0;
 	};
 }
+
+
