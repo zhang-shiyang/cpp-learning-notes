@@ -1,7 +1,9 @@
-#pragma once
+ï»¿#pragma once
+#define _CRT_SECURE_NO_WARNINGS 1
 #include<iostream>
 #include<vector>
 #include<map>
+#include<assert.h>
 using namespace std;
 
 struct Point
@@ -32,35 +34,35 @@ private:
 
 //int main()
 //{
-//	//C++98Ö§³Ö:
+//	//C++98æ”¯æŒ:
 //	int a1[] = { 1,2,3,4,5 };
 //	int a2[5] = { 0 };
 //	Point p1 = { 1,2 };
 //
-//	//C++11Ö§³Ö:
-//	//ÄÚÖÃÀàĞÍ
+//	//C++11æ”¯æŒ:
+//	//å†…ç½®ç±»å‹
 //	int x1 = { 2 };//int x1 = 2
-//	//×Ô¶¨ÒåÀàĞÍ
-//	Date d1 = { 2025,2,1 };//±¾ÖÊÊÇÓÃ{ 2025,2,1 }ÏÈ¹¹ÔìÒ»¸öÁÙÊ±¶ÔÏó£¬ÁÙÊ±¶ÔÏóÔÙÈ¥¿½±´¹¹Ôìd1£¬±àÒëÆ÷ÓÅ»¯Îª{ 2025,2,1 }Ö±½Ó¹¹Ôì³õÊ¼»¯d1
+//	//è‡ªå®šä¹‰ç±»å‹
+//	Date d1 = { 2025,2,1 };//æœ¬è´¨æ˜¯ç”¨{ 2025,2,1 }å…ˆæ„é€ ä¸€ä¸ªä¸´æ—¶å¯¹è±¡ï¼Œä¸´æ—¶å¯¹è±¡å†å»æ‹·è´æ„é€ d1ï¼Œç¼–è¯‘å™¨ä¼˜åŒ–ä¸º{ 2025,2,1 }ç›´æ¥æ„é€ åˆå§‹åŒ–d1
 //
-//	//d2ÒıÓÃµÄÊÇ{ 2025,2,1 }¹¹ÔìµÄÁÙÊ±¶ÔÏó
+//	//d2å¼•ç”¨çš„æ˜¯{ 2025,2,1 }æ„é€ çš„ä¸´æ—¶å¯¹è±¡
 //	const Date& d2 = { 2025,2,1 };
 //	
-//	//C++98Ö§³Öµ¥²ÎÊıÀàĞÍ×ª»»£¬²»ÓÃ{}
+//	//C++98æ”¯æŒå•å‚æ•°ç±»å‹è½¬æ¢ï¼Œä¸ç”¨{}
 //	Date d3 = { 2025 };//C++11
 //	Date d4 = 2025;//C++98
 //
-//	//C++11Ö§³ÖÊ¡ÂÔ=
+//	//C++11æ”¯æŒçœç•¥=
 //	Point p2{ 1,2 };
 //	int x2{ 2 };
 //	Date d5{ 2025,2,1 };
 //	const Date& d6{ 2025,2,1 };
 //
-//	//{}µÄ±ã½İĞÔ
+//	//{}çš„ä¾¿æ·æ€§
 //	vector<Date> v;
 //	v.push_back(d1);
 //	v.push_back(Date{ 2025,2,1 });
-//	//±ÈÆğÓĞÃûºÍÄäÃû¶ÔÏó,ÕâÀïÖ±½ÓÊ¹ÓÃ{}¸ü·½±ã
+//	//æ¯”èµ·æœ‰åå’ŒåŒ¿åå¯¹è±¡,è¿™é‡Œç›´æ¥ä½¿ç”¨{}æ›´æ–¹ä¾¿
 //	v.push_back({ 2025,2,1 });
 //
 //	return 0;
@@ -69,26 +71,26 @@ private:
 
 //int main()
 //{
-//	std::initializer_list<int> mylist = { 10,20,30 };//ÁÙÊ±Êı×é
+//	std::initializer_list<int> mylist = { 10,20,30 };//ä¸´æ—¶æ•°ç»„
 //
-//	//initializer_list¶ÔÏóÖĞ´æ·ÅÁ½¸öÖ¸ÕëbeginºÍend,Ö¸ÏòÁÙÊ±Êı×é
-//	cout << sizeof(mylist) << endl;//x86ÏÂÔËĞĞ½á¹û:8
+//	//initializer_listå¯¹è±¡ä¸­å­˜æ”¾ä¸¤ä¸ªæŒ‡é’ˆbeginå’Œend,æŒ‡å‘ä¸´æ—¶æ•°ç»„
+//	cout << sizeof(mylist) << endl;//x86ä¸‹è¿è¡Œç»“æœ:8
 //
-//	//ÕâÁ½¸öÖ¸ÕëµÄÖµ¸úiµÄµØÖ·ºÜ½Ó½ü£¬ËµÃ÷ÁÙÊ±Êı×é´æ·ÅÔÚÕ»ÉÏ
+//	//è¿™ä¸¤ä¸ªæŒ‡é’ˆçš„å€¼è·Ÿiçš„åœ°å€å¾ˆæ¥è¿‘ï¼Œè¯´æ˜ä¸´æ—¶æ•°ç»„å­˜æ”¾åœ¨æ ˆä¸Š
 //	int i = 0;
 //	cout << &i << endl;
 //	cout << mylist.begin() << endl;
 //	cout << mylist.end() << endl;
 //
-//	//Ê¹ÓÃ{}ÁĞ±íÊ±ÓïÒåµÄÇø±ğ
-//	vector<int> v1({ 1,2,3,4,5 });//Ö±½Ó¹¹Ôì
-//	vector<int> v2 = { 1,2,3,4,5 };//¹¹ÔìÁÙÊ±¶ÔÏó+ÁÙÊ±¶ÔÏó¿½±´v2,±àÒëÆ÷ÓÅ»¯ÎªÖ±½Ó¹¹Ôì
-//	const vector<int>& v3 = { 1,2,3,4,5 };//ÒıÓÃÁÙÊ±¶ÔÏó,ÁÙÊ±¶ÔÏó¾ßÓĞ³£ĞÔ,Òª¼Óconst
+//	//ä½¿ç”¨{}åˆ—è¡¨æ—¶è¯­ä¹‰çš„åŒºåˆ«
+//	vector<int> v1({ 1,2,3,4,5 });//ç›´æ¥æ„é€ 
+//	vector<int> v2 = { 1,2,3,4,5 };//æ„é€ ä¸´æ—¶å¯¹è±¡+ä¸´æ—¶å¯¹è±¡æ‹·è´v2,ç¼–è¯‘å™¨ä¼˜åŒ–ä¸ºç›´æ¥æ„é€ 
+//	const vector<int>& v3 = { 1,2,3,4,5 };//å¼•ç”¨ä¸´æ—¶å¯¹è±¡,ä¸´æ—¶å¯¹è±¡å…·æœ‰å¸¸æ€§,è¦åŠ const
 //
-//	//initailizer_list+{}pair¶ÔÏóµÄÒşÊ½ÀàĞÍ×ª»»
-//	map<string, string> dict = { {"sort","ÅÅĞò"},{"isnert","²åÈë"} };
+//	//initailizer_list+{}pairå¯¹è±¡çš„éšå¼ç±»å‹è½¬æ¢
+//	map<string, string> dict = { {"sort","æ’åº"},{"isnert","æ’å…¥"} };
 //
-//	//initailizer_listÖ§³Ö¸³Öµ
+//	//initailizer_listæ”¯æŒèµ‹å€¼
 //	v1 = { 10,20,30,40,50 };
 //	
 //	return 0;
@@ -97,7 +99,7 @@ private:
 
 //int main()
 //{
-//	//×óÖµ:¿ÉÒÔÈ¡µØÖ·,ÏÂÃæµÄp¡¢b¡¢c¡¢*p¡¢s¡¢s[0]¶¼ÊÇ×óÖµ
+//	//å·¦å€¼:å¯ä»¥å–åœ°å€,ä¸‹é¢çš„pã€bã€cã€*pã€sã€s[0]éƒ½æ˜¯å·¦å€¼
 //	int* p = new int(0);
 //	int b = 1;
 //	const int c = b;
@@ -108,43 +110,43 @@ private:
 //	cout << &c << endl;
 //	cout << (void*)&s[0] << endl;
 //
-//	//×óÖµÒıÓÃ,¸ø×óÖµÈ¡±ğÃû
+//	//å·¦å€¼å¼•ç”¨,ç»™å·¦å€¼å–åˆ«å
 //	int& r1 = b;
 //	int*& r2 = p;
 //	int& r3 = *p;
 //	string& r4 = s;
 //	char& r5 = s[0];
 //
-//	//ÓÒÖµ:²»ÄÜÈ¡µØÖ·,ÏÂÃæµÄ10,x+y,fmin(x+y),string("11111")¶¼ÊÇÓÒÖµ
+//	//å³å€¼:ä¸èƒ½å–åœ°å€,ä¸‹é¢çš„10,x+y,fmin(x+y),string("11111")éƒ½æ˜¯å³å€¼
 //	double x = 1.1, y = 2.2;
 //	10;
 //	x + y;
 //	fmin(x, y);
 //	string("11111");
 //	
-//	//ÓÒÖµÒıÓÃ,¸øÓÒÖµÈ¡±ğÃû
+//	//å³å€¼å¼•ç”¨,ç»™å³å€¼å–åˆ«å
 //	int&& rr1 = 10;
 //	double&& rr2 = x + y;
 //	double&& rr3 = fmin(x, y);
 //	string&& rr4 = string("11111");
 //
-//	//×óÖµÒıÓÃ²»ÄÜÖ±½ÓÒıÓÃÓÒÖµ,µ«ÊÇconst×óÖµÒıÓÃ¿ÉÒÔÒıÓÃÓÒÖµ
+//	//å·¦å€¼å¼•ç”¨ä¸èƒ½ç›´æ¥å¼•ç”¨å³å€¼,ä½†æ˜¯constå·¦å€¼å¼•ç”¨å¯ä»¥å¼•ç”¨å³å€¼
 //	const int& rx1 = 10;
 //	const double& rx2 = x + y;
 //	const double& rx3 = fmin(x, y);
 //	const string& rx4 = string("11111");
 //
-//	//ÓÒÖµÒıÓÃ²»ÄÜÖ±½ÓÒıÓÃ×óÖµ,µ«ÊÇÓÒÖµÒıÓÃ¿ÉÒÔÒıÓÃmove(×óÖµ)
+//	//å³å€¼å¼•ç”¨ä¸èƒ½ç›´æ¥å¼•ç”¨å·¦å€¼,ä½†æ˜¯å³å€¼å¼•ç”¨å¯ä»¥å¼•ç”¨move(å·¦å€¼)
 //	int&& rrx1 = move(b);
 //	int*&& rrx2 = move(p);
 //	int&& rrx3 = move(*p);
 //	string&& rrx4 = move(s);//(string&&)s
 //
-//	//×óÖµÒıÓÃ¡¢ÓÒÖµÒıÓÃµÄÊôĞÔ¶¼ÊÇ×óÖµ
+//	//å·¦å€¼å¼•ç”¨ã€å³å€¼å¼•ç”¨çš„å±æ€§éƒ½æ˜¯å·¦å€¼
 //	cout << &r1 << endl;
 //	cout << &rr1 << endl;
 //
-//	//rr1µÄÊôĞÔÊÇÓÒÖµ,²»ÄÜÖ±½Ó±»ÓÒÖµÒıÓÃ°ó¶¨£¬moveºó¼´¿É
+//	//rr1çš„å±æ€§æ˜¯å³å€¼,ä¸èƒ½ç›´æ¥è¢«å³å€¼å¼•ç”¨ç»‘å®šï¼Œmoveåå³å¯
 //	int&& rrx6 = move(rr1);
 //
 //	return 0;
@@ -156,17 +158,17 @@ private:
 //
 //void f(int& x)
 //{
-//	cout << "×óÖµÒıÓÃÖØÔØ f(" << x << ")" << endl;
+//	cout << "å·¦å€¼å¼•ç”¨é‡è½½ f(" << x << ")" << endl;
 //}
 //
 //void f(const int& x)
 //{
-//	cout << "const×óÖµÒıÓÃÖØÔØ f(" << x << ")" << endl;
+//	cout << "constå·¦å€¼å¼•ç”¨é‡è½½ f(" << x << ")" << endl;
 //}
 //
 //void f(int&& x)
 //{
-//	cout << "ÓÒÖµÒıÓÃÖØÔØ f(" << x << ")" << endl;
+//	cout << "å³å€¼å¼•ç”¨é‡è½½ f(" << x << ")" << endl;
 //}
 //
 //int main()
@@ -174,14 +176,14 @@ private:
 //	int i = 1;
 //	const int ci = 2;
 //
-//	f(i);//µ÷ÓÃf(int& x)
-//	f(ci);//µ÷ÓÃf(const int& x)
-//	f(3);//µ÷ÓÃf(int&& x),Èç¹ûÃ»ÓĞf(int&&)ÖØÔØ,»áµ÷ÓÃf(const int&)
+//	f(i);//è°ƒç”¨f(int& x)
+//	f(ci);//è°ƒç”¨f(const int& x)
+//	f(3);//è°ƒç”¨f(int&& x),å¦‚æœæ²¡æœ‰f(int&&)é‡è½½,ä¼šè°ƒç”¨f(const int&)
 //
 //	int&& x = 1;
-//	f(x);//ÓÒÖµÒıÓÃ±¾ÉíµÄÊôĞÔÊÇ×óÖµ
+//	f(x);//å³å€¼å¼•ç”¨æœ¬èº«çš„å±æ€§æ˜¯å·¦å€¼
 //
-//	f(move(x));//µ÷ÓÃf(int&& x)
+//	f(move(x));//è°ƒç”¨f(int&& x)
 //
 //	return 0;
 //}
@@ -200,6 +202,207 @@ namespace zsy
 			return _str;
 		}
 
+		iterator end()
+		{
+			return _str + _size;
+		}
 
+		const_iterator begin() const
+		{
+			return _str;
+		}
+
+		const_iterator end() const
+		{
+			return _str + _size;
+		}
+
+		string(const char* str = "")
+			:_size(strlen(str))
+			, _capacity(_size)
+		{
+			cout << "string(char* str)-æ„é€ " << endl;
+			_str = new char[_capacity + 1];
+			strcpy(_str, str);
+		}
+
+		void swap(string& s)
+		{
+			std::swap(_str, s._str);
+			std::swap(_size, s._size);
+			std::swap(_capacity, s._capacity);
+		}
+
+		//æ‹·è´æ„é€ 
+		string(const string& s)
+			:_str(nullptr)
+		{
+			cout << "string(const string& s)-æ‹·è´æ„é€ " << endl;
+			reserve(s._capacity);
+			for (auto ch : s)
+			{
+				push_back(ch);
+			}
+		}
+
+		string(string&& s)
+		{
+			cout << "string(string&& s)-ç§»åŠ¨æ„é€ " << endl;
+			//è½¬ç§»æ å¤ºä½ çš„èµ„æº
+			swap(s);
+		}
+
+		//æ‹·è´èµ‹å€¼
+		string& operator=(const string& s)
+		{
+			cout << "string& operator=(const string& s)-èµ‹å€¼" << endl;
+			if (this != &s)
+			{
+				_str[0] = '\0';
+				_size = 0;
+				reserve(s._capacity);
+				for (auto ch : s)
+				{
+					push_back(ch);
+				}
+			}
+
+			return *this;
+		}
+
+		//ç§»åŠ¨èµ‹å€¼
+		string& operator=(string&& s)
+		{
+			cout << "string& operator=(string&& s)-ç§»åŠ¨èµ‹å€¼" << endl;
+			swap(s);
+
+			return *this;
+		}
+
+		~string()
+		{
+			delete[] _str;
+			_str = nullptr;
+		}
+
+		char& operator[](size_t pos)
+		{
+			assert(pos < _size);
+			return _str[pos];
+		}
+
+		void reserve(size_t n)
+		{
+			if (n > _capacity)
+			{
+				char* tmp = new(char[n + 1]);
+				if (_str)
+				{
+					strcpy(tmp, _str);
+					delete[] _str;
+				}
+
+				_str = tmp;
+				_capacity = n;
+			}
+		}
+
+		void push_back(char ch)
+		{
+			//æ‰©å®¹
+			if (_size >= _capacity)
+			{
+				size_t newcapacity = _capacity == 0 ? 4 : _capacity * 2;
+				reserve(newcapacity);
+			}
+
+			_str[_size] = ch;
+			++_size;
+			_str[_size] = '\0';
+		}
+
+		string& operator+=(char ch)
+		{
+			push_back(ch);
+
+			return *this;
+		}
+
+		const char* c_str() const
+		{
+			return _str;
+		}
+
+		size_t size() const
+		{
+			return _size;
+		}
+
+	private:
+		char* _str = nullptr;
+		size_t _size = 0;
+		size_t _capacity = 0;
 	};
+}
+
+//int main()
+//{
+//	//æ„é€ 
+//	zsy::string s1("11111");
+//
+//	//æ‹·è´æ„é€ 
+//	zsy::string s2 = s1;
+//
+//	//æ„é€ +ç§»åŠ¨æ„é€ ï¼Œç¼–è¯‘å™¨ä¼˜åŒ–ä¸ºç›´æ¥æ„é€ 
+//	zsy::string s3 = zsy::string("22222");
+//
+//	//ç§»åŠ¨æ„é€ 
+//	zsy::string s4 = move(s1);
+//
+//	return 0;
+//}
+
+//å­—ç¬¦ä¸²å½¢å¼çš„æ•´æ•°ç›¸åŠ  "123"+"456"="579"
+namespace zsy
+{
+	string addStrings(string num1, string num2)
+	{
+		string str;
+		int end1 = num1.size() - 1, end2 = num2.size() - 1;
+		//è¿›ä½
+		int next = 0;
+		while (end1 >= 0 || end2 >= 0)
+		{
+			int val1 = end1 >= 0 ? num1[end1--] - '0' : 0;
+			int val2 = end2 >= 0 ? num2[end2--] - '0' : 0;
+			int ret = val1 + val2 + next;
+			next = ret / 10;
+			ret = ret % 10;
+			str += ('0' + ret);
+		}
+
+		if (next == 1)
+		{
+			str += '1';
+		}
+		reverse(str.begin(), str.end());
+
+		return str;
+	}
+};
+
+//int main()
+//{
+//	zsy::string ret = zsy::addStrings("11111", "22222");
+//	cout << ret.c_str() << endl;
+//	return 0;
+//}
+
+int main()
+{
+	zsy::string ret;
+	ret = zsy::addStrings("11111", "22222");
+	cout << ret.c_str() << endl;
+
+	return 0;
 }
