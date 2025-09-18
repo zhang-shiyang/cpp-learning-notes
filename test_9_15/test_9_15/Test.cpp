@@ -3,6 +3,7 @@
 #include<iostream>
 #include<vector>
 #include<map>
+#include<string>
 #include<assert.h>
 using namespace std;
 
@@ -96,7 +97,12 @@ private:
 //	return 0;
 //}
 
-
+//template <class _Ty>
+//remove_reference_t<_Ty>&& move(_Ty&& _Arg)
+//{
+//	return static_cast<remove_reference_t<_Ty>&&>(_Arg);
+//}
+//
 //int main()
 //{
 //	//左值:可以取地址,下面的p、b、c、*p、s、s[0]都是左值
@@ -152,6 +158,21 @@ private:
 //	return 0;
 //}
 
+
+//int main()
+//{
+//	string s1 = "Test ";
+//	const string& r1 = s1 + s1;//const左值引用可以延长生命周期
+//	//r1 += "xxx";//err: const左值引用不能修改
+//
+//	string&& r2 = s1 + s1;//右值引用也可以延长生命周期
+//	r2 += "yyy";//右值引用可以修改
+//	cout << r2 << endl;
+//
+//	return 0;
+//}
+
+
 //template<class T>
 //void func(const T& x)
 //{}
@@ -178,12 +199,12 @@ private:
 //
 //	f(i);//调用f(int& x)
 //	f(ci);//调用f(const int& x)
-//	f(3);//调用f(int&& x),如果没有f(int&&)重载,会调用f(const int&)
+//	f(3);//调用f(int&& x)，如果没有f(int&&)重载，会调用f(const int&)
 //
 //	int&& x = 1;
 //	f(x);//右值引用本身的属性是左值
 //
-//	f(move(x));//调用f(int&& x)
+//	f(move(x));//左值move后变成右值，调用f(int&& x)
 //
 //	return 0;
 //}
@@ -245,6 +266,7 @@ namespace zsy
 			}
 		}
 
+		//移动构造
 		string(string&& s)
 		{
 			cout << "string(string&& s)-移动构造" << endl;
@@ -347,22 +369,15 @@ namespace zsy
 
 //int main()
 //{
-//	//构造
-//	zsy::string s1("11111");
-//
-//	//拷贝构造
-//	zsy::string s2 = s1;
-//
-//	//构造+移动构造，编译器优化为直接构造
-//	zsy::string s3 = zsy::string("22222");
-//
-//	//移动构造
-//	zsy::string s4 = move(s1);
+//	zsy::string s1("11111");//构造
+//	zsy::string s2 = s1;//拷贝构造
+//	zsy::string s3 = zsy::string("22222");//构造+移动构造，编译器优化为直接构造
+//	zsy::string s4 = move(s1);//移动构造
 //
 //	return 0;
 //}
 
-//字符串形式的整数相加 "123"+"456"="579"
+
 namespace zsy
 {
 	string addStrings(string num1, string num2)
