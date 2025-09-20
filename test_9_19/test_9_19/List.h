@@ -3,7 +3,6 @@
 
 namespace zsy
 {
-	//节点类
 	template<class T>
 	struct list_node
 	{
@@ -20,10 +19,13 @@ namespace zsy
 		list_node() = default;
 
 		template<class X>
-		list_node(X)
+		list_node(X&& data)
+			:_data(forward<X>(data))
+			, _next(nullptr)
+			, _prev(nullptr)
+		{}
 	};
 
-	//迭代器类  ->迭代器的接口
 	template<class T, class Ref, class Ptr>
 	struct list_iterator
 	{
@@ -45,6 +47,7 @@ namespace zsy
 			return &_node->_data;
 		}
 
+		//前置++
 		Self& operator++()
 		{
 			_node = _node->_next;//++
@@ -120,7 +123,7 @@ namespace zsy
 
 		void empty_init()
 		{
-			//空初始化（只有哨兵位）
+			//空初始化（哨兵位）
 			_head = new Node;
 			_head->_next = _head;
 			_head->_prev = _head;
@@ -132,10 +135,11 @@ namespace zsy
 			empty_init();
 		}
 
-		//构造：初始化列表
+		//构造:初始化列表
 		list(initializer_list<T> il)
 		{
 			empty_init();
+
 			for (auto& e : il)
 			{
 				push_back(e);
@@ -147,16 +151,11 @@ namespace zsy
 		list(const list<T>& lt)
 		{
 			empty_init();
+
 			for (auto& e : lt)
 			{
 				push_back(e);
 			}
-		}
-		 
-		void swap(list<T>& lt)
-		{
-			std::swap(_head, lt._head);
-			std::swap(_size, lt._size);
 		}
 
 		//赋值 l3=l2(两个已存在的对象)
@@ -167,14 +166,10 @@ namespace zsy
 			return *this;
 		}
 
-
-		void clear()
+		void swap(list<T>& lt)
 		{
-			auto it = begin();
-			while (it != end())
-			{
-				it = erase(it);
-			}
+			std::swap(_head, lt._head);
+			std::swap(_size, lt._size);
 		}
 
 		~list()
@@ -185,22 +180,33 @@ namespace zsy
 			_head = nullptr;
 		}
 
-
-		void push_back(const T& x)
+		void clear()
 		{
-			insert(end(), x);
+			auto it = begin();
+			while (it != end())
+			{
+				it = erase(it);
+			}
 		}
 
-		void push_front(const T& x)
+		template<class X>
+		void push_back(X&& x)
 		{
-			insert(begin(), x);
+			insert(end(), forward<X>(x));
 		}
 
-		iterator insert(iterator pos, const T& x)
+		template<class X>
+		void push_front(X&& x)
 		{
-			Node* newnode = new Node(x);
+			insert(begin(), forward<X>(x));
+		}
+
+		template<class X>
+		iterator insert(iterator pos, X&& x)
+		{
 			Node* cur = pos._node;
 			Node* prev = cur->_prev;
+			Node* newnode = new Node(forward<X>(x));
 
 			newnode->_next = cur;
 			cur->_prev = newnode;
@@ -212,6 +218,15 @@ namespace zsy
 			return newnode;
 		}
 
+		void pop_back()
+		{
+			erase(end());
+		}
+
+		void pop_front()
+		{
+			erase(begin());
+		}
 
 		iterator erase(iterator pos)
 		{
@@ -226,16 +241,6 @@ namespace zsy
 			--_size;
 
 			return next;
-		}
-
-		void pop_back()
-		{
-			erase(end());
-		}
-
-		void pop_front()
-		{
-			erase(begin());
 		}
 
 		size_t size() const
