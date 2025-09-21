@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include<assert.h>
 
 namespace zsy
@@ -30,7 +30,7 @@ namespace zsy
 	struct list_iterator
 	{
 		typedef list_node<T> Node;
-		typedef list_iterator<T, Ref, Ptr> Self;//Ref:ÒıÓÃÀàĞÍ T&/const T&; Ptr:Ö¸ÕëÀàĞÍ T*/const T*
+		typedef list_iterator<T, Ref, Ptr> Self;//Ref:å¼•ç”¨ç±»å‹ T&/const T&; Ptr:æŒ‡é’ˆç±»å‹ T*/const T*
 		Node* _node;
 
 		list_iterator(Node* node)
@@ -47,12 +47,12 @@ namespace zsy
 			return &_node->_data;
 		}
 
-		//Ç°ÖÃ++
+		//å‰ç½®++
 		Self& operator++()
 		{
 			_node = _node->_next;//++
 
-			return *this;//·µ»Ø++ºóµÄµü´úÆ÷
+			return *this;//è¿”å›++åçš„è¿­ä»£å™¨
 		}
 
 		Self& operator--()
@@ -62,13 +62,13 @@ namespace zsy
 			return *this;
 		}
 
-		//ºóÖÃ++ 
+		//åç½®++ 
 		Self operator++(int)
 		{
-			Self tmp(*this);//¼ÇÂ¼++Ç°
+			Self tmp(*this);//è®°å½•++å‰
 			_node = _node->_next;//++
 			
-			return tmp;//·µ»Ø++Ç°µÄµü´úÆ÷
+			return tmp;//è¿”å›++å‰çš„è¿­ä»£å™¨
 		}
 
 		Self operator--(int)
@@ -92,7 +92,7 @@ namespace zsy
 	};
 
 
-	//Á´±íÀà
+	//é“¾è¡¨ç±»
 	template<class T>
 	class list
 	{
@@ -123,7 +123,7 @@ namespace zsy
 
 		void empty_init()
 		{
-			//¿Õ³õÊ¼»¯£¨ÉÚ±øÎ»£©
+			//ç©ºåˆå§‹åŒ–ï¼ˆå“¨å…µä½ï¼‰
 			_head = new Node;
 			_head->_next = _head;
 			_head->_prev = _head;
@@ -135,7 +135,7 @@ namespace zsy
 			empty_init();
 		}
 
-		//¹¹Ôì:³õÊ¼»¯ÁĞ±í
+		//æ„é€ :åˆå§‹åŒ–åˆ—è¡¨
 		list(initializer_list<T> il)
 		{
 			empty_init();
@@ -147,7 +147,7 @@ namespace zsy
 		}
 
 		
-		//¿½±´¹¹Ôì lt2(lt1)
+		//æ‹·è´æ„é€  lt2(lt1)
 		list(const list<T>& lt)
 		{
 			empty_init();
@@ -158,7 +158,7 @@ namespace zsy
 			}
 		}
 
-		//¸³Öµ l3=l2(Á½¸öÒÑ´æÔÚµÄ¶ÔÏó)
+		//èµ‹å€¼ l3=l2(ä¸¤ä¸ªå·²å­˜åœ¨çš„å¯¹è±¡)
 		list<T>& operator=(list<T> lt)
 		{
 			swap(lt);
@@ -254,7 +254,7 @@ namespace zsy
 		}
 
 	private:
-		Node* _head;//ÉÚ±øÎ»
+		Node* _head;//å“¨å…µä½
 		size_t _size;
 	};
 
@@ -266,7 +266,7 @@ namespace zsy
 	};
 
 
-	//´òÓ¡ÈİÆ÷
+	//æ‰“å°å®¹å™¨
 	template<class Container>
 	void print_container(const Container& con)
 	{
@@ -281,3 +281,19 @@ namespace zsy
 	}
 
 }
+
+
+template<class...Args>
+void Print(Args&&... args)
+{
+	for (size_t i = 0; i < sizeof...(args); ++i)
+	{
+		cout << args[i] << " ";
+	}
+	cout << endl;
+
+}
+
+
+
+

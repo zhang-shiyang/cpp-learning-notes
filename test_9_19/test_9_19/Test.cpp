@@ -288,11 +288,151 @@ namespace zsy
 	};
 }
 
-#include"List.h"
+//#include"List.h"
+//
+//int main()
+//{
+//	zsy::list<zsy::string> lt;
+//	zsy::string s1("11111");
+//	lt.push_back(s1);
+//	cout << endl;
+//
+//	zsy::string s2("22222");
+//	lt.push_back(move(s2));
+//	cout << endl;
+//
+//	lt.push_back("33333");
+//
+//	return 0;
+//}
+
+
+//template<class...Args>
+//void Print(Args&&... args)
+//{
+//	//不支持[]访问
+//	for (size_t i = 0; i < sizeof...(args); ++i)
+//	{
+//		cout << args[i] << " ";
+//	}
+//	cout << endl;
+//}
+
+
+//template<class ...Args>
+//void Print(Args... args)
+//{
+//	for (auto&& e : args...)
+//	{
+//		cout << e << " ";
+//	}
+//	cout << endl;
+//}
+
+
+void ShowList()
+{
+	cout << endl;
+}
+
+template<class T,class ...Args>
+void ShowList(T&& x, Args&&... args)
+{
+	cout << x << " ";
+	ShowList(args...);
+}
+
+//编译时递归推导解析参数
+template<class ...Args>
+void Print(Args&&... args)
+{
+	//args是N个参数的参数包
+	//调用ShowList，参数包的第一个传给x
+	//剩下N-1传给第二个参数包
+	ShowList(args...);
+}
 
 int main()
 {
-	zsy::list<zsy::string> lt;
+	Print(1, string("xxxxx"), 2.2);
 
 	return 0;
 }
+
+void ShowList(double x)
+{
+	cout << x << " ";
+	ShowList();
+}
+
+void 
+
+
+////包扩展
+//template<class T>
+//int GetArg(const T& x)
+//{
+//	cout << x << " ";
+//
+//	return 0;
+//}
+//
+//template<class ...Args>
+//void Arguments(Args... args)
+//{}
+//
+//template<class ...Args>
+//void Print(Args... args)
+//{
+//	Arguments(GetArg(args)...);
+//	cout << endl;
+//}
+//
+//
+//int main()
+//{
+//	double x = 2.2;
+//	Print();//包里有0个参数
+//	Print(1);//包里有1个参数
+//	Print(1, string("xxxxx"));//包里有2个参数
+//	Print(1.1, string("xxxxx"), x);//包里有3个参数
+//
+//	return 0;
+//}
+
+
+
+//template<class ...Args>
+//void Print(Args&&... args)
+//{
+//	cout << sizeof...(args) << endl;
+//}
+//
+//int main()
+//{
+//	double x = 2.2;
+//	Print();//包里有0个参数
+//	Print(1);//包里有1个参数
+//	Print(1, string("xxxxx"));//包里有2个参数
+//	Print(1, string("xxxxx"), x);//包里有3个参数
+//
+//	return 0;
+//}
+//
+////原理一: 编译本质这里会结合引用折叠规则实例化出以下四个函数
+//void Print();
+//void Print(int&& arg1);
+//void Print(int&& arg1, string&& arg2);
+//void Print(double&& arg1, string&& arg2, double& arg3);
+//
+////原理二: 更本质是因为可变参数模版，生成了不同参数个数的函数模版
+//void Print();
+//
+//template<class T1>
+//void Print(T1&& arg1);//万能引用
+//
+//template<class T1, class T2>
+//void Print(T1&& arg1, T2&& arg2);
+//
+//template<class T1, class T2, class T3>
+//void Print(T1&& arg1, T2&& arg2, T3&& arg3);
