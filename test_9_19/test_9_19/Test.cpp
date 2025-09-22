@@ -1,15 +1,16 @@
-#define _CRT_SECURE_NO_WARNINGS 1
+ï»¿#define _CRT_SECURE_NO_WARNINGS 1
 #include<iostream>
+#include<string>
 #include<assert.h>
 using namespace std;
 
 
-////ÓÉÓÚÒıÓÃÕÛµşÏŞ¶¨£¬f1ÊµÀı»¯ÒÔºó×ÜÊÇÒ»¸ö×óÖµÒıÓÃ
+////ç”±äºå¼•ç”¨æŠ˜å é™å®šï¼Œf1å®ä¾‹åŒ–ä»¥åæ€»æ˜¯ä¸€ä¸ªå·¦å€¼å¼•ç”¨
 //template<class T>
 //void f1(T& x)
 //{}
 //
-////ÓÉÓÚÒıÓÃÕÛµşÏŞ¶¨£¬f2ÊµÀı»¯ºó¿ÉÒÔÊÇ×óÖµÒıÓÃ£¬Ò²¿ÉÒÔÊÇÓÒÖµÒıÓÃ
+////ç”±äºå¼•ç”¨æŠ˜å é™å®šï¼Œf2å®ä¾‹åŒ–åå¯ä»¥æ˜¯å·¦å€¼å¼•ç”¨ï¼Œä¹Ÿå¯ä»¥æ˜¯å³å€¼å¼•ç”¨
 //template<class T>
 //void f2(T&& x)
 //{}
@@ -20,44 +21,44 @@ using namespace std;
 //	typedef int&& rref;
 //
 //	int n = 0;
-//	//ÒıÓÃÕÛµş
-//	lref& r1 = n;//r1µÄÀàĞÍÊÇ int&
-//	lref&& r2 = n;//r2µÄÀàĞÍÊÇ int&
-//	rref& r3 = n;//r3µÄÀàĞÍÊÇ int&
-//	rref&& r4 = 1;//r4µÄÀàĞÍÊÇ int&&
+//	//å¼•ç”¨æŠ˜å 
+//	lref& r1 = n;//r1çš„ç±»å‹æ˜¯ int&
+//	lref&& r2 = n;//r2çš„ç±»å‹æ˜¯ int&
+//	rref& r3 = n;//r3çš„ç±»å‹æ˜¯ int&
+//	rref&& r4 = 1;//r4çš„ç±»å‹æ˜¯ int&&
 //
-//    //×¢:nÊÇ×óÖµ£»0ÊÇÓÒÖµ£¬Ö»ÄÜ±»const×óÖµÒıÓÃ»òÕßÓÒÖµÒıÓÃ¡£
-//	//Ã»ÓĞÕÛµş->ÊµÀı»¯Îªvoid f1(int& x)
+//    //æ³¨:næ˜¯å·¦å€¼ï¼›0æ˜¯å³å€¼ï¼Œåªèƒ½è¢«constå·¦å€¼å¼•ç”¨æˆ–è€…å³å€¼å¼•ç”¨ã€‚
+//	//æ²¡æœ‰æŠ˜å ->å®ä¾‹åŒ–ä¸ºvoid f1(int& x)
 //	f1<int>(n);
 //	//f1<int>(0);//err 
 //
-//	//ÕÛµş->ÊµÀı»¯Îªvoid f1(int& x)
+//	//æŠ˜å ->å®ä¾‹åŒ–ä¸ºvoid f1(int& x)
 //	f1<int&>(n);
 //	//f1<int&>(0);//err
 //
-//	//ÕÛµş->ÊµÀı»¯Îªvoid f1(int& x)
+//	//æŠ˜å ->å®ä¾‹åŒ–ä¸ºvoid f1(int& x)
 //	f1<int&&>(n);
 //	//f1<int&&>(0);//err
 //
-//	//ÕÛµş->ÊµÀı»¯Îªvoid f1(const int& x)
+//	//æŠ˜å ->å®ä¾‹åŒ–ä¸ºvoid f1(const int& x)
 //	f1<const int&>(n);
 //	f1<const int&>(0);
 //
-//	//ÕÛµş->ÊµÀı»¯Îªvoid f1(const int& x)
+//	//æŠ˜å ->å®ä¾‹åŒ–ä¸ºvoid f1(const int& x)
 //	f1<const int&&>(n);
 //	f1<const int&&>(0);
 //
 //
 //
-//	//Ã»ÓĞÕÛµş->ÊµÀı»¯Îªvoid f2(int&& x)
+//	//æ²¡æœ‰æŠ˜å ->å®ä¾‹åŒ–ä¸ºvoid f2(int&& x)
 //	//f2<int>(n);//err
 //	f2<int>(0);
 //
-//	//ÕÛµş->ÊµÀı»¯Îªvoid f2(int& x)
+//	//æŠ˜å ->å®ä¾‹åŒ–ä¸ºvoid f2(int& x)
 //	f2<int&>(n);
 //	//f2<int&>(0);//err
 //
-//	//ÕÛµş->ÊµÀı»¯Îªvoid f2(int&& x)
+//	//æŠ˜å ->å®ä¾‹åŒ–ä¸ºvoid f2(int&& x)
 //	//f2<int&&>(n);//err
 //	f2<int&&>(0);
 //
@@ -77,24 +78,24 @@ using namespace std;
 //
 //int main()
 //{
-//	//10ÊÇÓÒÖµ£¬ÍÆµ¼³öTÎªint£¬Ä£°æÊµÀı»¯Îªvoid Function(int&& t)
+//	//10æ˜¯å³å€¼ï¼Œæ¨å¯¼å‡ºTä¸ºintï¼Œæ¨¡ç‰ˆå®ä¾‹åŒ–ä¸ºvoid Function(int&& t)
 //	Function(10);
 //
-//	//bÊÇ×óÖµ£¬ÍÆµ¼³öTÎªint&£¬ÒıÓÃÕÛµş£¬Ä£°æÊµÀı»¯Îªvoid Function(int& t)
+//	//bæ˜¯å·¦å€¼ï¼Œæ¨å¯¼å‡ºTä¸ºint&ï¼Œå¼•ç”¨æŠ˜å ï¼Œæ¨¡ç‰ˆå®ä¾‹åŒ–ä¸ºvoid Function(int& t)
 //	int b = 1;
 //	Function(b);
 //
-//	//move(b)ÊÇÓÒÖµ£¬ÍÆµ¼³öTÎªint£¬Ä£°æÊµÀı»¯Îªvoid Function(int&& t)
+//	//move(b)æ˜¯å³å€¼ï¼Œæ¨å¯¼å‡ºTä¸ºintï¼Œæ¨¡ç‰ˆå®ä¾‹åŒ–ä¸ºvoid Function(int&& t)
 //	Function(move(b));
 //
-//	//cÊÇ×óÖµ£¬ÍÆµ¼³öTÎªconst int&£¬ÒıÓÃÕÛµş£¬Ä£°æÊµÀı»¯Îªvoid Function(const int& t)
-//	//x²»ÄÜ++,µ¼ÖÂFuncionÄÚ²¿»á±àÒë±¨´í
-//	const int c = 8;// const ×óÖµ
+//	//cæ˜¯å·¦å€¼ï¼Œæ¨å¯¼å‡ºTä¸ºconst int&ï¼Œå¼•ç”¨æŠ˜å ï¼Œæ¨¡ç‰ˆå®ä¾‹åŒ–ä¸ºvoid Function(const int& t)
+//	//xä¸èƒ½++,å¯¼è‡´Funcionå†…éƒ¨ä¼šç¼–è¯‘æŠ¥é”™
+//	const int c = 8;// const å·¦å€¼
 //	Function(c);
 //
-//	//move(c)ÊÇÓÒÖµ£¬ÍÆµ¼³öTÎªconst int£¬Ä£°æÊµÀı»¯Îªvoid Function(const int&& t)
-//	//x²»ÄÜ++£¬µ¼ÖÂFuncionÄÚ²¿»á±àÒë±¨´í
-//	Function(move(c));// const ÓÒÖµ
+//	//move(c)æ˜¯å³å€¼ï¼Œæ¨å¯¼å‡ºTä¸ºconst intï¼Œæ¨¡ç‰ˆå®ä¾‹åŒ–ä¸ºvoid Function(const int&& t)
+//	//xä¸èƒ½++ï¼Œå¯¼è‡´Funcionå†…éƒ¨ä¼šç¼–è¯‘æŠ¥é”™
+//	Function(move(c));// const å³å€¼
 //
 //	return 0;
 //}
@@ -102,10 +103,10 @@ using namespace std;
 //template <class T> T&& forward(typename remove_reference<T>::type& arg);
 //template <class T> T&& forward(typename remove_reference<T>::type&& arg);
 
-//void Fun(int& x) { cout << "×óÖµÒıÓÃ" << endl; }
-//void Fun(const int& x) { cout << "const ×óÖµÒıÓÃ" << endl; }
-//void Fun(int&& x) { cout << "ÓÒÖµÒıÓÃ" << endl; }
-//void Fun(const int&& x) { cout << "const ÓÒÖµÒıÓÃ" << endl; }
+//void Fun(int& x) { cout << "å·¦å€¼å¼•ç”¨" << endl; }
+//void Fun(const int& x) { cout << "const å·¦å€¼å¼•ç”¨" << endl; }
+//void Fun(int&& x) { cout << "å³å€¼å¼•ç”¨" << endl; }
+//void Fun(const int&& x) { cout << "const å³å€¼å¼•ç”¨" << endl; }
 //
 //template<class T>
 //void Function(T&& t)
@@ -115,17 +116,17 @@ using namespace std;
 //
 //int main()
 //{
-//	Function(10);//ÓÒÖµ
+//	Function(10);//å³å€¼
 //
 //	int a;
-//	Function(a);//×óÖµ
+//	Function(a);//å·¦å€¼
 //
-//	Function(move(a));//ÓÒÖµ
+//	Function(move(a));//å³å€¼
 //
 //	const int b = 1;
-//	Function(b);//const ×óÖµ
+//	Function(b);//const å·¦å€¼
 //
-//	Function(move(b));//const ÓÒÖµ
+//	Function(move(b));//const å³å€¼
 //
 //	return 0;
 //}
@@ -163,7 +164,7 @@ namespace zsy
 			:_size(strlen(str))
 			, _capacity(_size)
 		{
-			cout << "string(char* str)-¹¹Ôì" << endl;
+			cout << "string(char* str)-æ„é€ " << endl;
 			_str = new char[_capacity + 1];
 			strcpy(_str, str);
 		}
@@ -175,11 +176,11 @@ namespace zsy
 			std::swap(_capacity, s._capacity);
 		}
 
-		//¿½±´¹¹Ôì
+		//æ‹·è´æ„é€ 
 		string(const string& s)
 			:_str(nullptr)
 		{
-			cout << "string(const string& s)-¿½±´¹¹Ôì" << endl;
+			cout << "string(const string& s)-æ‹·è´æ„é€ " << endl;
 			reserve(s._capacity);
 			for (auto ch : s)
 			{
@@ -187,18 +188,18 @@ namespace zsy
 			}
 		}
 
-		//ÒÆ¶¯¹¹Ôì
+		//ç§»åŠ¨æ„é€ 
 		string(string&& s)
 		{
-			cout << "string(string&& s)-ÒÆ¶¯¹¹Ôì" << endl;
-			//×ªÒÆÂÓ¶áÄãµÄ×ÊÔ´
+			cout << "string(string&& s)-ç§»åŠ¨æ„é€ " << endl;
+			//è½¬ç§»æ å¤ºä½ çš„èµ„æº
 			swap(s);
 		}
 
-		//¿½±´¸³Öµ
+		//æ‹·è´èµ‹å€¼
 		string& operator=(const string& s)
 		{
-			cout << "string& operator=(const string& s)-¸³Öµ" << endl;
+			cout << "string& operator=(const string& s)-èµ‹å€¼" << endl;
 			if (this != &s)
 			{
 				_str[0] = '\0';
@@ -213,10 +214,10 @@ namespace zsy
 			return *this;
 		}
 
-		//ÒÆ¶¯¸³Öµ
+		//ç§»åŠ¨èµ‹å€¼
 		string& operator=(string&& s)
 		{
-			cout << "string& operator=(string&& s)-ÒÆ¶¯¸³Öµ" << endl;
+			cout << "string& operator=(string&& s)-ç§»åŠ¨èµ‹å€¼" << endl;
 			swap(s);
 
 			return *this;
@@ -252,7 +253,7 @@ namespace zsy
 
 		void push_back(char ch)
 		{
-			//À©Èİ
+			//æ‰©å®¹
 			if (_size >= _capacity)
 			{
 				size_t newcapacity = _capacity == 0 ? 4 : _capacity * 2;
@@ -310,7 +311,7 @@ namespace zsy
 //template<class...Args>
 //void Print(Args&&... args)
 //{
-//	//²»Ö§³Ö[]·ÃÎÊ
+//	//ä¸æ”¯æŒ[]è®¿é—®
 //	for (size_t i = 0; i < sizeof...(args); ++i)
 //	{
 //		cout << args[i] << " ";
@@ -330,45 +331,45 @@ namespace zsy
 //}
 
 
-void ShowList()
-{
-	cout << endl;
-}
+//void ShowList()
+//{
+//	cout << endl;
+//}
+//
+//template<class T,class ...Args>
+//void ShowList(T&& x, Args&&... args)
+//{
+//	cout << x << " ";
+//	ShowList(args...);
+//}
+//
+////ç¼–è¯‘æ—¶é€’å½’æ¨å¯¼è§£æå‚æ•°
+//template<class ...Args>
+//void Print(Args&&... args)
+//{
+//	//argsæ˜¯Nä¸ªå‚æ•°çš„å‚æ•°åŒ…
+//	//è°ƒç”¨ShowListï¼Œå‚æ•°åŒ…çš„ç¬¬ä¸€ä¸ªä¼ ç»™x
+//	//å‰©ä¸‹N-1ä¼ ç»™ç¬¬äºŒä¸ªå‚æ•°åŒ…
+//	ShowList(args...);
+//}
+//
+//int main()
+//{
+//	Print(1, string("xxxxx"), 2.2);
+//
+//	return 0;
+//}
+//
+//void ShowList(double x)
+//{
+//	cout << x << " ";
+//	ShowList();
+//}
+//
+//void 
 
-template<class T,class ...Args>
-void ShowList(T&& x, Args&&... args)
-{
-	cout << x << " ";
-	ShowList(args...);
-}
 
-//±àÒëÊ±µİ¹éÍÆµ¼½âÎö²ÎÊı
-template<class ...Args>
-void Print(Args&&... args)
-{
-	//argsÊÇN¸ö²ÎÊıµÄ²ÎÊı°ü
-	//µ÷ÓÃShowList£¬²ÎÊı°üµÄµÚÒ»¸ö´«¸øx
-	//Ê£ÏÂN-1´«¸øµÚ¶ş¸ö²ÎÊı°ü
-	ShowList(args...);
-}
-
-int main()
-{
-	Print(1, string("xxxxx"), 2.2);
-
-	return 0;
-}
-
-void ShowList(double x)
-{
-	cout << x << " ";
-	ShowList();
-}
-
-void 
-
-
-////°üÀ©Õ¹
+////åŒ…æ‰©å±•
 //template<class T>
 //int GetArg(const T& x)
 //{
@@ -392,10 +393,10 @@ void
 //int main()
 //{
 //	double x = 2.2;
-//	Print();//°üÀïÓĞ0¸ö²ÎÊı
-//	Print(1);//°üÀïÓĞ1¸ö²ÎÊı
-//	Print(1, string("xxxxx"));//°üÀïÓĞ2¸ö²ÎÊı
-//	Print(1.1, string("xxxxx"), x);//°üÀïÓĞ3¸ö²ÎÊı
+//	Print();//åŒ…é‡Œæœ‰0ä¸ªå‚æ•°
+//	Print(1);//åŒ…é‡Œæœ‰1ä¸ªå‚æ•°
+//	Print(1, string("xxxxx"));//åŒ…é‡Œæœ‰2ä¸ªå‚æ•°
+//	Print(1.1, string("xxxxx"), x);//åŒ…é‡Œæœ‰3ä¸ªå‚æ•°
 //
 //	return 0;
 //}
@@ -411,28 +412,163 @@ void
 //int main()
 //{
 //	double x = 2.2;
-//	Print();//°üÀïÓĞ0¸ö²ÎÊı
-//	Print(1);//°üÀïÓĞ1¸ö²ÎÊı
-//	Print(1, string("xxxxx"));//°üÀïÓĞ2¸ö²ÎÊı
-//	Print(1, string("xxxxx"), x);//°üÀïÓĞ3¸ö²ÎÊı
+//	Print();//åŒ…é‡Œæœ‰0ä¸ªå‚æ•°
+//	Print(1);//åŒ…é‡Œæœ‰1ä¸ªå‚æ•°
+//	Print(1, string("xxxxx"));//åŒ…é‡Œæœ‰2ä¸ªå‚æ•°
+//	Print(1, string("xxxxx"), x);//åŒ…é‡Œæœ‰3ä¸ªå‚æ•°
 //
 //	return 0;
 //}
 //
-////Ô­ÀíÒ»: ±àÒë±¾ÖÊÕâÀï»á½áºÏÒıÓÃÕÛµş¹æÔòÊµÀı»¯³öÒÔÏÂËÄ¸öº¯Êı
+////åŸç†ä¸€: ç¼–è¯‘æœ¬è´¨è¿™é‡Œä¼šç»“åˆå¼•ç”¨æŠ˜å è§„åˆ™å®ä¾‹åŒ–å‡ºä»¥ä¸‹å››ä¸ªå‡½æ•°
 //void Print();
 //void Print(int&& arg1);
 //void Print(int&& arg1, string&& arg2);
 //void Print(double&& arg1, string&& arg2, double& arg3);
 //
-////Ô­Àí¶ş: ¸ü±¾ÖÊÊÇÒòÎª¿É±ä²ÎÊıÄ£°æ£¬Éú³ÉÁË²»Í¬²ÎÊı¸öÊıµÄº¯ÊıÄ£°æ
+////åŸç†äºŒ: æ›´æœ¬è´¨æ˜¯å› ä¸ºå¯å˜å‚æ•°æ¨¡ç‰ˆï¼Œç”Ÿæˆäº†ä¸åŒå‚æ•°ä¸ªæ•°çš„å‡½æ•°æ¨¡ç‰ˆ
 //void Print();
 //
 //template<class T1>
-//void Print(T1&& arg1);//ÍòÄÜÒıÓÃ
+//void Print(T1&& arg1);//ä¸‡èƒ½å¼•ç”¨
 //
 //template<class T1, class T2>
 //void Print(T1&& arg1, T2&& arg2);
 //
 //template<class T1, class T2, class T3>
 //void Print(T1&& arg1, T2&& arg2, T3&& arg3);
+
+
+
+
+////0-Nä¸ªå‚æ•°
+//template<class ...Args>
+//void Print(Args&&... args)
+//{
+//	cout << sizeof...(args) << endl;
+//}
+//
+//int main()
+//{
+//	double x = 2.2;
+//	Print();                     //åŒ…é‡Œæœ‰0ä¸ªå‚æ•°
+//	Print(1);                    //åŒ…é‡Œæœ‰1ä¸ªå‚æ•°
+//	Print(1, string("xxxxx"));   //åŒ…é‡Œæœ‰2ä¸ªå‚æ•°
+//	Print(1, string("xxxxx"), x);//åŒ…é‡Œæœ‰3ä¸ªå‚æ•°
+//
+//	return 0;
+//}
+//
+//
+//void Print()
+//{
+//	//...
+//};
+//
+//template<class T1>
+//void Print(T1&& arg1)
+//{
+//	//...
+//}
+//
+//template<class T1, class T2>
+//void Print(T1&& arg1, T2&& arg2)
+//{
+//	//...
+//}
+//
+//template<class T1, class T2, class T3>
+//void Print(T1&& arg1, T2&& arg2, T3&& arg3)
+//{
+//	//...
+//}
+
+
+////åŒ…æ‰©å±•(è§£æå‡ºå‚æ•°åŒ…çš„å†…å®¹)
+//void ShowList()
+//{   //ç»ˆæ­¢æ¡ä»¶,å‚æ•°åŒ…æ˜¯0ä¸ªæ—¶,ç›´æ¥åŒ¹é…è¿™ä¸ªå‡½æ•°
+//	cout << endl;
+//}
+//
+//
+////ç¼–è¯‘æ—¶é€’å½’æ¨å¯¼è§£æå‚æ•°
+//template<class T, class ...Args>
+//void ShowList(T x, Args... args)
+//{
+//	//argsæ˜¯Nä¸ªå‚æ•°çš„å‚æ•°åŒ…
+//	//è°ƒç”¨ShowList,å‚æ•°åŒ…çš„ç¬¬ä¸€ä¸ªä¼ ç»™x,å‰©ä¸‹N-1ä¼ ç»™ç¬¬äºŒä¸ªå‚æ•°åŒ…
+//	cout << x << " ";
+//	ShowList(args...);
+//}
+//
+//template<class ...Args>
+//void Print(Args... args)
+//{
+//	ShowList(args...);
+//}
+//
+//int main()
+//{
+//	Print(1, string("xxxxx"), 2.2);
+//
+//	return 0;
+//}
+//
+//
+//
+//void ShowList(double x)
+//{
+//	cout << x << " ";
+//	ShowList();
+//}
+//
+//void ShowList(string x, double z)
+//{
+//	cout << x << " ";
+//	ShowList(z);
+//}
+//
+//void ShowList(int x, string y, double z)
+//{
+//	cout << x << " ";
+//	ShowList(y, z);
+//}
+//
+//void Print(int x, string y, double z)
+//{
+//	ShowList(x, y, z);
+//}
+
+
+
+//template<class T>
+//int GetArg(const T& x)
+//{
+//	cout << x << " ";
+//	return 0;
+//}
+//
+//template<class ...Args>
+//void Arguments(Args... args)
+//{}
+//
+//template<class ...Args>
+//void Print(Args... args)
+//{
+//	Arguments(GetArg(args)...);
+//	cout << endl;
+//}
+//
+//int main()
+//{
+//	Print();
+//	Print(1);
+//	Print(1, string("xxxxx"));
+//	Print(1, string("xxxxx"), 2.2);
+//
+//	return 0;
+//}
+
+
+template <class... Args> void emplace_back(Args&&... args);
+template <class... Args> iterator emplace(const_iterator position, Args&&... args);
