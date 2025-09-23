@@ -10,19 +10,13 @@ namespace zsy
 		list_node<T>* _next;
 		list_node<T>* _prev;
 
-	/*	list_node(const T& data = T())
-			:_data(data)
-			,_next(nullptr)
-			,_prev(nullptr)
-		{}*/
-
 		list_node() = default;
 
-		template<class X>
-		list_node(X&& data)
-			:_data(forward<X>(data))
-			, _next(nullptr)
+		template<class... Args>
+		list_node(Args&&... args)
+			:_next(nullptr)
 			, _prev(nullptr)
+			, _data(std::forward<Args>(args)...)
 		{}
 	};
 
@@ -189,25 +183,29 @@ namespace zsy
 			}
 		}
 
-		template<class X>
-		void push_back(X&& x)
+		void push_back(T&& x)
 		{
-			insert(end(), forward<X>(x));
+			insert(end(), std::forward<X>(x));
 		}
 
-		template<class X>
-		void push_front(X&& x)
+		template<class... Args>
+		void emplace_back(Args&&... args)
 		{
-			insert(begin(), forward<X>(x));
+			insert(end(), std::forward<Args>(args)...);
 		}
 
-		template<class X>
-		iterator insert(iterator pos, X&& x)
+		void push_front(const T& x)
+		{
+			insert(begin(), x);
+		}
+
+		iterator insert(iterator pos, const T& x)
 		{
 			Node* cur = pos._node;
 			Node* prev = cur->_prev;
-			Node* newnode = new Node(forward<X>(x));
+			Node* newnode = new Node(x);
 
+			//prev newnode cur
 			newnode->_next = cur;
 			cur->_prev = newnode;
 			newnode->_prev = prev;
@@ -217,6 +215,25 @@ namespace zsy
 
 			return newnode;
 		}
+
+		iterator insert(iterator pos, T&& x)
+		{
+			Node* cur = pos._node;
+			Node* prev = cur->_prev;
+			Node* newnode = new Node(std::forward<T>(x));
+
+			//prev newnode cur
+			newnode->_next = cur;
+			cur->_prev = newnode;
+			newnode->_prev = prev;
+			prev->_next = newnode;
+
+			++_size;
+
+			return newnode;
+		}
+
+		template<class... Args>
 
 		void pop_back()
 		{
@@ -282,17 +299,6 @@ namespace zsy
 
 }
 
-
-template<class...Args>
-void Print(Args&&... args)
-{
-	for (size_t i = 0; i < sizeof...(args); ++i)
-	{
-		cout << args[i] << " ";
-	}
-	cout << endl;
-
-}
 
 
 

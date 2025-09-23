@@ -1,6 +1,7 @@
 ﻿#define _CRT_SECURE_NO_WARNINGS 1
 #include<iostream>
 #include<string>
+#include<list>
 #include<assert.h>
 using namespace std;
 
@@ -570,5 +571,96 @@ namespace zsy
 //}
 
 
-template <class... Args> void emplace_back(Args&&... args);
-template <class... Args> iterator emplace(const_iterator position, Args&&... args);
+//int main()
+//{
+//	list<zsy::string> lt;
+//	zsy::string s1("11111");
+//	zsy::string s2("22222");
+//
+//	//传左值,和push_back一样,走拷贝构造
+//	lt.emplace_back(s1);
+//	cout << "---------------------------------" << endl;
+//	lt.push_back(s1);
+//	cout << "---------------------------------" << endl << endl;
+//
+//	//传右值,和push_back一样,走移动构造
+//	lt.emplace_back(move(s1));
+//	cout << "---------------------------------" << endl;
+//	lt.push_back(move(s2));
+//	cout << "---------------------------------" << endl << endl;
+//
+//	//直接传参,隐式类型转换
+//	lt.emplace_back("33333");//构造
+//	cout << "---------------------------------" << endl;
+//	lt.push_back("33333");//构造+移动构造(有临时对象)
+//	cout << "---------------------------------" << endl << endl;
+//
+//	list<pair<zsy::string, int>> lt1;
+//	//跟push_back一样
+//	pair<zsy::string, int> kv("苹果", 1);
+//	lt1.emplace_back(kv);
+//	cout << "---------------------------------" << endl;
+//	lt1.push_back(kv);
+//	cout << "---------------------------------" << endl << endl;
+//
+//
+//	//这里达到的效果是push_back做不到的
+//	lt1.emplace_back("苹果",1);//构造
+//	cout << "---------------------------------" << endl;
+//	lt1.push_back({ "苹果", 1 });//构造+移动构造(有临时对象)
+//	cout << "---------------------------------" << endl << endl;
+//
+//
+//	return 0;
+//}
+ 
+ 
+ 
+//#include"List.h"
+//int main()
+//{
+//	zsy::list<pair<zsy::string, int>> lt1;
+//	//跟push_back一样,构造pair+拷贝
+//
+//	return 0;
+//}
+
+//int main()
+//{
+//	auto add1 = [](int x, int y)->int {return x + y; };
+//	cout << add1(1, 2) << endl;
+//
+//	//1、捕捉为空不能省略
+//	//2、参数为空可以省略
+//	//3、返回值可以省略,可以通过返回对象自动推导
+//	//4、函数体不能省略
+//	auto func1 = []
+//		{
+//			cout << "hello world" << endl;
+//			return 0;
+//		};
+//
+//	func1();
+//
+//	return 0;
+//}
+
+struct Goods
+{
+	string _name;
+	double _price;
+	int _evaluate;
+	//...
+
+	Goods(const char* str,double price,int evaluate)
+		:_name(str)
+		,_price(price)
+		,_evaluate(evaluate)
+	{}
+};
+
+struct Compare
+{
+
+};
+
