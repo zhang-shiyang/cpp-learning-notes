@@ -31,58 +31,56 @@ namespace zsy
 		shared_ptr(T* ptr)
 			:_ptr(ptr)
 			, _pcount(new int(1))
-		{
-			cout << "普通构造" << endl;
-		}
+		{}
 		
 		template<class D>
 		shared_ptr(T* ptr, D del)
 			:_ptr(ptr)
 			, _pcount(new int(1))
 			, _del(del)
-		{
-			cout << "带删除器的构造" << endl;
-		}
+		{}
+		
 
 		shared_ptr(const shared_ptr<T>& sp)
 			:_ptr(sp._ptr)
 			, _pcount(sp._pcount)
 		{
 			(*_pcount)++;
-			cout << "拷贝构造" << endl;
 		}
 
-		~shared_ptr()
+		void release()
 		{
+			//最后一个管理的对象，释放资源 
 			if (--(*_pcount) == 0)
 			{
-				//delte _ptr;
 				_del(_ptr);
 				delete _pcount;
+				_ptr = nullptr;
+				_pcount = nullptr;
 			}
-			cout << "析构" << endl;
 		}
-		
-		
+
 		shared_ptr<T>& operator=(const shared_ptr<T>& sp)
 		{
-			//if(this!=&sp)
 			if (_ptr != sp._ptr)
 			{
-				if (--(*_pcount) == 0)
-				{
-					delete _ptr;
-					delete _pcount;
-				}
+				release();
 
 				_ptr = sp._ptr;
 				_pcount = sp._pcount;
 				++(*_pcount);
+				_del = sp._del;
 			}
 
-			cout << "拷贝赋值" << endl;
 			return *this;
 		}
+
+
+		~shared_ptr()
+		{
+			release();
+		}
+		
 
 		T& operator*()
 		{
@@ -94,9 +92,14 @@ namespace zsy
 			return _ptr;
 		}
 
-		int use_count()
+		int use_count() const
 		{
 			return *_pcount;
+		}
+
+		T* get() const
+		{
+			return _ptr;
 		}
 
 	private:
@@ -110,26 +113,14 @@ namespace zsy
 
 //int main()
 //{
-//	zsy::shared_ptr<Date> sp1(new Date);
-//	cout << endl;
-//
-//	//拷贝构造
-//	zsy::shared_ptr<Date> sp2(sp1);
-//	cout << endl;
-//
-//	//拷贝构造
-//	zsy::shared_ptr<Date> sp3 = sp2;
-//	cout << endl;
-//
-//	zsy::shared_ptr<Date> sp4(new Date);
-//	cout << endl;
+//	zsy::shared_ptr<Date> sp1(new Date);//构造
+//	zsy::shared_ptr<Date> sp2(sp1);//拷贝构造
+//	zsy::shared_ptr<Date> sp3(new Date);
+//	sp3 = sp2;//拷贝赋值
 //
 //	sp1->_year++;
-//	sp3->_month++;
-//
-//	//赋值拷贝
-//	sp4 = sp1;
-//	cout << endl;
+//	sp2->_year++;
+//	sp3->_year++;
 //
 //	return 0;
 //}
@@ -166,7 +157,7 @@ namespace zsy
 
 				//转移ap中资源到当前对象中
 				_ptr = ap._ptr;
-				ap._ptr == nullptr;
+				ap._ptr = nullptr;
 			}
 
 			return *this;
@@ -194,4 +185,83 @@ namespace zsy
 	private:
 		T* _ptr;
 	};
+}
+
+//int main()
+//{
+//	zsy::auto_ptr<Date> ap1(new Date);//构造
+//	zsy::auto_ptr<Date> ap2(ap1);//拷贝构造, sp1被悬空
+//	zsy::auto_ptr<Date> ap3(new Date);
+//	ap3 = ap2;//拷贝赋值,sp2被悬空
+//
+//	ap3->_year++;
+//
+//	return 0;
+//}
+
+namespace zsy
+{
+	template<class T>
+	class unique_ptr
+	{
+	public:
+		explicit unique_ptr(T* ptr)
+			:_ptr(ptr)
+		{}
+
+		unique_ptr(const unique_ptr<T>& sp) = delete;//禁用拷贝构造
+		unique_ptr<T>& operator=(const unique_ptr<T>& sp) = delete;//禁用拷贝赋值
+
+		//移动构造
+		unique_ptr(unique_ptr<T>&& sp)
+			:_ptr(sp._ptr)
+		{
+			sp._ptr = nullptr;
+		}
+
+		//移动赋值
+		unique_ptr<T>& operator=(unique_ptr<T>&& sp)
+		{
+			//检查是否自我赋值
+			if (this != &sp)
+			{
+				delete _ptr;
+				_ptr = sp._ptr;
+				sp._ptr = nullptr;
+			}
+
+			return *this;
+		}
+
+		~unique_ptr()
+		{
+			if (_ptr)
+			{
+				cout << "delete: " << _ptr << endl;
+				delete _ptr;
+			}
+		}
+		
+		T& operator*()
+		{
+			return *_ptr;
+		}
+
+		T* operator->()
+		{
+			return _ptr;
+		}
+	private:
+		T* _ptr;
+	};
+}
+
+int main()
+{
+	zsy::unique_ptr<int> up1(new int(10));//构造
+	zsy::unique_ptr<int> up2 = move(up1);//移动构造: up1的资源转移给up2，up1变为nullptr
+	zsy::unique_ptr<int> up3(new int(20));
+	up3 = move(up2);//移动赋值: up3释放原有资源，接收up2的资源，up2变为nullptr
+
+	return 0;
 }
