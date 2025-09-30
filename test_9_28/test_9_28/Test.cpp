@@ -1,4 +1,4 @@
-#define _CRT_SECURE_NO_WARNINGS 1
+ï»¿#define _CRT_SECURE_NO_WARNINGS 1
 #include<iostream>
 #include<functional>
 using namespace std;
@@ -50,7 +50,7 @@ namespace zsy
 
 		void release()
 		{
-			//×îºóÒ»¸ö¹ÜÀíµÄ¶ÔÏó£¬ÊÍ·Å×ÊÔ´ 
+			//æœ€åä¸€ä¸ªç®¡ç†çš„å¯¹è±¡ï¼Œé‡Šæ”¾èµ„æº 
 			if (--(*_pcount) == 0)
 			{
 				_del(_ptr);
@@ -105,7 +105,7 @@ namespace zsy
 	private:
 		T* _ptr;
 		int* _pcount;
-		//É¾³ıÆ÷del: µ÷ÓÃÉ¾³ıÆ÷ÊÍ·Å×ÊÔ´,¹ÜÀíÊı×é
+		//åˆ é™¤å™¨del: è°ƒç”¨åˆ é™¤å™¨é‡Šæ”¾èµ„æº,ç®¡ç†æ•°ç»„
 		function<void(T*)> _del = [](T* ptr) {delete ptr; };
 	};
 }
@@ -113,10 +113,10 @@ namespace zsy
 
 //int main()
 //{
-//	zsy::shared_ptr<Date> sp1(new Date);//¹¹Ôì
-//	zsy::shared_ptr<Date> sp2(sp1);//¿½±´¹¹Ôì
+//	zsy::shared_ptr<Date> sp1(new Date);//æ„é€ 
+//	zsy::shared_ptr<Date> sp2(sp1);//æ‹·è´æ„é€ 
 //	zsy::shared_ptr<Date> sp3(new Date);
-//	sp3 = sp2;//¿½±´¸³Öµ
+//	sp3 = sp2;//æ‹·è´èµ‹å€¼
 //
 //	sp1->_year++;
 //	sp2->_year++;
@@ -135,27 +135,27 @@ namespace zsy
 		auto_ptr(T* ptr)
 			:_ptr(ptr)
 		{
-			cout << "ÆÕÍ¨¹¹Ôì" << endl;
+			cout << "æ™®é€šæ„é€ " << endl;
 		}
 
 		auto_ptr(auto_ptr<T>& ap)
 			:_ptr(ap._ptr)
 		{
-			//¹ÜÀíÈ¨×ªÒÆ
+			//ç®¡ç†æƒè½¬ç§»
 			ap._ptr = nullptr;
-			cout << "¿½±´¹¹Ôì" << endl;
+			cout << "æ‹·è´æ„é€ " << endl;
 		}
 
 		auto_ptr<T>& operator=(auto_ptr<T>& ap)
 		{
-			//¼ì²âÊÇ·ñ×Ô¼ºÎª×Ô¼º¸³Öµ
+			//æ£€æµ‹æ˜¯å¦è‡ªå·±ä¸ºè‡ªå·±èµ‹å€¼
 			if (this != &ap)
 			{
-				//ÊÍ·Åµ±Ç°¶ÔÏóÖĞ×ÊÔ´
+				//é‡Šæ”¾å½“å‰å¯¹è±¡ä¸­èµ„æº
 				if (_ptr)
 					delete _ptr;
 
-				//×ªÒÆapÖĞ×ÊÔ´µ½µ±Ç°¶ÔÏóÖĞ
+				//è½¬ç§»apä¸­èµ„æºåˆ°å½“å‰å¯¹è±¡ä¸­
 				_ptr = ap._ptr;
 				ap._ptr = nullptr;
 			}
@@ -172,7 +172,7 @@ namespace zsy
 			}
 		}
 
-		//ÏñÖ¸ÕëÒ»ÑùÊ¹ÓÃ
+		//åƒæŒ‡é’ˆä¸€æ ·ä½¿ç”¨
 		T& operator*()
 		{
 			return *_ptr;
@@ -189,10 +189,10 @@ namespace zsy
 
 //int main()
 //{
-//	zsy::auto_ptr<Date> ap1(new Date);//¹¹Ôì
-//	zsy::auto_ptr<Date> ap2(ap1);//¿½±´¹¹Ôì, sp1±»Ğü¿Õ
+//	zsy::auto_ptr<Date> ap1(new Date);//æ„é€ 
+//	zsy::auto_ptr<Date> ap2(ap1);//æ‹·è´æ„é€ , sp1è¢«æ‚¬ç©º
 //	zsy::auto_ptr<Date> ap3(new Date);
-//	ap3 = ap2;//¿½±´¸³Öµ,sp2±»Ğü¿Õ
+//	ap3 = ap2;//æ‹·è´èµ‹å€¼,sp2è¢«æ‚¬ç©º
 //
 //	ap3->_year++;
 //
@@ -209,20 +209,20 @@ namespace zsy
 			:_ptr(ptr)
 		{}
 
-		unique_ptr(const unique_ptr<T>& sp) = delete;//½ûÓÃ¿½±´¹¹Ôì
-		unique_ptr<T>& operator=(const unique_ptr<T>& sp) = delete;//½ûÓÃ¿½±´¸³Öµ
+		unique_ptr(const unique_ptr<T>& sp) = delete;//ç¦ç”¨æ‹·è´æ„é€ 
+		unique_ptr<T>& operator=(const unique_ptr<T>& sp) = delete;//ç¦ç”¨æ‹·è´èµ‹å€¼
 
-		//ÒÆ¶¯¹¹Ôì
+		//ç§»åŠ¨æ„é€ 
 		unique_ptr(unique_ptr<T>&& sp)
 			:_ptr(sp._ptr)
 		{
 			sp._ptr = nullptr;
 		}
 
-		//ÒÆ¶¯¸³Öµ
+		//ç§»åŠ¨èµ‹å€¼
 		unique_ptr<T>& operator=(unique_ptr<T>&& sp)
 		{
-			//¼ì²éÊÇ·ñ×ÔÎÒ¸³Öµ
+			//æ£€æŸ¥æ˜¯å¦è‡ªæˆ‘èµ‹å€¼
 			if (this != &sp)
 			{
 				delete _ptr;
@@ -256,12 +256,138 @@ namespace zsy
 	};
 }
 
+namespace zsy
+{
+	template<class T>
+	class weak_ptr
+	{
+	public:
+		weak_ptr()
+		{}
+
+		weak_ptr(const shared_ptr<T>& sp)
+			:_ptr(sp.get())
+		{}
+
+		weak_ptr<T>& operator=(const shared_ptr<T>& sp)
+		{
+			_ptr = sp.get();
+
+			return *this;
+		}
+	private:
+		T* _ptr = nullptr;
+	};
+}
+
+//int main()
+//{
+//	zsy::unique_ptr<int> up1(new int(10));//æ„é€ 
+//	zsy::unique_ptr<int> up2 = move(up1);//ç§»åŠ¨æ„é€ : up1çš„èµ„æºè½¬ç§»ç»™up2ï¼Œup1å˜ä¸ºnullptr
+//	zsy::unique_ptr<int> up3(new int(20));
+//	up3 = move(up2);//ç§»åŠ¨èµ‹å€¼: up3é‡Šæ”¾åŸæœ‰èµ„æºï¼Œæ¥æ”¶up2çš„èµ„æºï¼Œup2å˜ä¸ºnullptr
+//
+//	return 0;
+//}
+
+
+struct ListNode
+{
+	int _data;
+	std::shared_ptr<ListNode> _prev;
+	std::shared_ptr<ListNode> _next;
+
+	//è¿™é‡Œæ”¹æˆweak_ptrï¼Œå½“n1->_next = n2;ç»‘å®šshared_ptræ—¶ä¸å¢åŠ n2çš„å¼•ç”¨è®¡æ•°ï¼Œ
+	//ä¸å‚ä¸èµ„æºé‡Šæ”¾çš„ç®¡ç†ï¼Œå°±ä¸ä¼šå½¢æˆå¾ªç¯å¼•ç”¨äº† 
+	
+	/*std::weak_ptr<ListNode> _prev;
+	std::weak_ptr<ListNode> _next;*/
+
+	~ListNode()
+	{
+		cout << "~ListNode()" << endl;
+	}
+};
+
+//int main()
+//{
+//	std::shared_ptr<ListNode> n1(new ListNode);
+//	std::shared_ptr<ListNode> n2(new ListNode);
+//	cout << n1.use_count() << endl;
+//	cout << n2.use_count() << endl;
+//
+//	//å¾ªç¯å¼•ç”¨ -- å†…å­˜æ³„éœ² 
+//	n1->_next = n2;
+//	n2->_prev = n1;
+//	cout << n1.use_count() << endl;
+//	cout << n2.use_count() << endl;
+//
+//	//weak_pträ¸æ”¯æŒç®¡ç†èµ„æºï¼Œä¸æ”¯æŒRAII 
+//    //weak_ptræ˜¯ä¸“é—¨ç»‘å®šshared_ptrï¼Œä¸å¢åŠ ä»–çš„å¼•ç”¨è®¡æ•°ï¼Œä½œä¸ºâ¼€äº›åœºæ™¯çš„è¾…åŠ©ç®¡ç† 
+//	std::weak_ptr<ListNode> wp(n1);
+//
+//	return 0;
+//}
+
+
+//int main()
+//{
+//	std::shared_ptr<int> sp1(new int(1));
+//	std::shared_ptr<int> sp2(sp1);
+//	std::weak_ptr<int> wp(sp1);
+//	cout << wp.expired() << endl;
+//	cout << wp.use_count() << endl << endl;
+//
+//	//sp1å’Œsp2éƒ½æŒ‡å‘äº†å…¶ä»–èµ„æºï¼Œåˆ™weak_ptrå°±è¿‡æœŸäº†
+//	sp1 = make_shared<int>(2);
+//	cout << wp.expired() << endl;
+//	cout << wp.use_count() << endl << endl;
+//
+//	sp2 = make_shared<int>(3);
+//	cout << wp.expired() << endl;
+//	cout << wp.use_count() << endl << endl;
+//
+//	std::shared_ptr<int> sp3 = wp.lock();
+//	if (sp3)
+//	{
+//		cout << wp.expired() << endl;
+//		cout << wp.use_count() << endl;
+//		*sp3 += 6;
+//		cout << *sp3 << endl;
+//	}
+//	else
+//	{
+//		cout << "weak_ptrå·²è¿‡æœŸï¼Œæ— æ³•è·å–æœ‰æ•ˆæŒ‡é’ˆ" << endl;
+//	}
+//
+//	return 0;
+//}
+
+#include<mutex>
+
+struct AA
+{
+	int _a1 = 0;
+	int _a2 = 0;
+
+	~AA()
+	{
+		cout << "~AA()" << endl;
+	}
+};
+
 int main()
 {
-	zsy::unique_ptr<int> up1(new int(10));//¹¹Ôì
-	zsy::unique_ptr<int> up2 = move(up1);//ÒÆ¶¯¹¹Ôì: up1µÄ×ÊÔ´×ªÒÆ¸øup2£¬up1±äÎªnullptr
-	zsy::unique_ptr<int> up3(new int(20));
-	up3 = move(up2);//ÒÆ¶¯¸³Öµ: up3ÊÍ·ÅÔ­ÓĞ×ÊÔ´£¬½ÓÊÕup2µÄ×ÊÔ´£¬up2±äÎªnullptr
+	zsy::shared_ptr<AA> p(new AA);
+	const size_t n = 100000;
+	mutex mtx;
+	auto func = [&]()
+		{
+			for (size_t i = 0; i < n; i++)
+			{
+				//è¿™é‡Œæ™ºèƒ½æŒ‡é’ˆæ‹·è´ä¼š++è®¡æ•°
+			}
+		}
 
 	return 0;
 }
