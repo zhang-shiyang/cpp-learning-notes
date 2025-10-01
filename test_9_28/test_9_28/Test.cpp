@@ -364,6 +364,7 @@ struct ListNode
 //}
 
 #include<mutex>
+#include<thread>
 
 struct AA
 {
@@ -376,18 +377,42 @@ struct AA
 	}
 };
 
+//int main()
+//{
+//	zsy::shared_ptr<AA> p(new AA);
+//	const size_t n = 100000;
+//	mutex mtx;
+//	auto func = [&]()
+//		{
+//			for (size_t i = 0; i < n; i++)
+//			{
+//				//这里智能指针拷贝会++计数
+//				zsy::shared_ptr<AA> copy(p);
+//				{
+//					unique_lock<mutex> lt(mtx);
+//					copy->_a1++;
+//					copy->_a2++;
+//				}
+//			}
+//		};
+//
+//	thread t1(func);
+//	thread t2(func);
+//	t1.join();
+//	t2.join();
+//	cout << p->_a1 << endl;
+//	cout << p->_a2 << endl;
+//	cout << p.use_count() << endl;
+//
+//	return 0;
+//}
+
 int main()
 {
-	zsy::shared_ptr<AA> p(new AA);
-	const size_t n = 100000;
-	mutex mtx;
-	auto func = [&]()
-		{
-			for (size_t i = 0; i < n; i++)
-			{
-				//这里智能指针拷贝会++计数
-			}
-		}
+	//申请一个1G未释放,这个程序多次运行也没啥危害
+	//因为程序马上就结束,进程结束各种资源也就回收了
+	char* ptr = new char[1024 * 1024 * 1024];
+	cout << (void*)ptr << endl;
 
 	return 0;
 }
