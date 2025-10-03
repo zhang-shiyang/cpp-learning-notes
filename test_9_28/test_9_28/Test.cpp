@@ -294,14 +294,13 @@ namespace zsy
 struct ListNode
 {
 	int _data;
-	std::shared_ptr<ListNode> _prev;
-	std::shared_ptr<ListNode> _next;
+	//std::shared_ptr<ListNode> _prev;
+	//std::shared_ptr<ListNode> _next;
 
 	//这里改成weak_ptr，当n1->_next = n2;绑定shared_ptr时不增加n2的引用计数，
 	//不参与资源释放的管理，就不会形成循环引用了 
-	
-	/*std::weak_ptr<ListNode> _prev;
-	std::weak_ptr<ListNode> _next;*/
+	std::weak_ptr<ListNode> _prev;
+	std::weak_ptr<ListNode> _next;
 
 	~ListNode()
 	{
@@ -309,25 +308,25 @@ struct ListNode
 	}
 };
 
-//int main()
-//{
-//	std::shared_ptr<ListNode> n1(new ListNode);
-//	std::shared_ptr<ListNode> n2(new ListNode);
-//	cout << n1.use_count() << endl;
-//	cout << n2.use_count() << endl;
-//
-//	//循环引用 -- 内存泄露 
-//	n1->_next = n2;
-//	n2->_prev = n1;
-//	cout << n1.use_count() << endl;
-//	cout << n2.use_count() << endl;
-//
-//	//weak_ptr不支持管理资源，不支持RAII 
-//    //weak_ptr是专门绑定shared_ptr，不增加他的引用计数，作为⼀些场景的辅助管理 
-//	std::weak_ptr<ListNode> wp(n1);
-//
-//	return 0;
-//}
+int main()
+{
+	std::shared_ptr<ListNode> n1(new ListNode);
+	std::shared_ptr<ListNode> n2(new ListNode);
+	cout << n1.use_count() << endl;
+	cout << n2.use_count() << endl;
+
+	//循环引用 -- 内存泄露 
+	n1->_next = n2;
+	n2->_prev = n1;
+	cout << n1.use_count() << endl;
+	cout << n2.use_count() << endl;
+
+	//weak_ptr不支持管理资源，不支持RAII 
+    //weak_ptr是专门绑定shared_ptr，不增加他的引用计数，作为⼀些场景的辅助管理 
+	std::weak_ptr<ListNode> wp(n1);
+
+	return 0;
+}
 
 
 //int main()
@@ -407,12 +406,138 @@ struct AA
 //	return 0;
 //}
 
-int main()
-{
-	//申请一个1G未释放,这个程序多次运行也没啥危害
-	//因为程序马上就结束,进程结束各种资源也就回收了
-	char* ptr = new char[1024 * 1024 * 1024];
-	cout << (void*)ptr << endl;
+//int main()
+//{
+//	//申请一个1G未释放,这个程序多次运行也没啥危害
+//	//因为程序马上就结束,进程结束各种资源也就回收了
+//	char* ptr = new char[1024 * 1024 * 1024];
+//	cout << (void*)ptr << endl;
+//
+//	return 0;
+//}
 
-	return 0;
+//unique_ptr<Date[]> up1(new Date[5]); 
+//shared_ptr<Date[]> sp1(new Date[5]); 
+//
+//template <class T, class... Args> shared_ptr<T> 
+//make_shared(Args&&... args);
+
+
+template<class T>
+void DeleteArrayFunc(T* ptr)
+{
+	delete[] ptr;
 }
+
+template<class T>
+class DeleteArray
+{
+public:
+	void operator()(T* ptr)
+	{
+		delete[] ptr;
+	}
+};
+
+class Fclose
+{
+public:
+	void operator()(FILE* ptr)
+	{
+		cout << "fclose: " << ptr << endl;
+		fclose(ptr);
+	}
+};
+
+//int main()
+//{
+//	//这样使用程序会崩溃
+//	//unique_ptr<Date> up1(new Date[10]);  //err
+//	//shared_ptr<Date> sp1(new Date[10]);  //err
+//
+//	//解决方案1
+//	//因为new[]经常使用,所以unique_ptr和shared_ptr实现一个特化版本,
+//	//这个特化版本析构时用delete[]
+//	unique_ptr<Date[]> up1(new Date[10]);
+//	shared_ptr<Date[]> sp1(new Date[10]);
+//
+//	//解决方案2
+//	//仿函数对象做删除器
+//	std::unique_ptr<Date, DeleteArray<Date>> up(new Date[5], DeleteArray<Date>());
+//
+//	//unique和shared_ptr支持删除器的方式有所不同
+//	//unique的删除器作为模版参数,shared_ptr的删除器作为构造函数参数
+//	unique_ptr<Date, DeleteArray<Date>> up2(new Date[5]);
+//	shared_ptr<Date> sp2(new Date[5], DeleteArray<Date>());
+//
+//	//函数指针做删除器
+//	unique_ptr<Date, void(*)(Date*)> up3(new Date[5], DeleteArrayFunc<Date>);
+//	shared_ptr<Date> sp3(new Date[5], DeleteArrayFunc<Date>);
+//
+//	//lambda表达式做删除器
+//	auto delArrOBJ = [](Date* ptr) {delete[] ptr; };
+//	unique_ptr<Date, decltype(delArrOBJ)> up4(new Date[5], delArrOBJ);
+//	shared_ptr<Date> sp4(new Date[5], delArrOBJ);
+//
+//	//实现其他资源管理器的删除器
+//	shared_ptr<FILE> sp5(fopen("Test.cpp", "r"), Fclose());
+//	shared_ptr<FILE> sp6(fopen("Test.cpp", "r"), [](FILE* ptr)
+//		{
+//			cout << "fclose: " << ptr << endl;
+//			fclose(ptr);
+//		});
+//
+//	return 0;
+//}
+
+//int main()
+//{
+//	shared_ptr<Date> sp1(new Date(2025, 10, 1));
+//	shared_ptr<Date> sp2 = make_shared<Date>(2025, 10, 1);
+//	auto sp3 = make_shared<Date>(2025, 10, 1);
+//	shared_ptr<Date> sp4;
+//
+//	if (sp1)
+//		cout << "sp1 is not nullptr" << endl;
+//	if (!sp4)
+//		cout << "sp4 is nullptr" << endl;
+//
+//	return 0;
+//}
+
+
+//struct ListNode
+//{
+//	int _data;
+//	std::shared_ptr<ListNode> _prev;
+//	std::shared_ptr<ListNode> _next;
+//	//这里改成weak_ptr，当n1->_next = n2;绑定shared_ptr时不增加n2的引用计数，
+//	//不参与资源释放的管理，就不会形成循环引用了 
+//	/*std::weak_ptr<ListNode> _prev;
+//	std::weak_ptr<ListNode> _next;*/
+//
+//	~ListNode()
+//	{
+//		cout << "~ListNode()" << endl;
+//	}
+//};
+//
+//int main()
+//{
+//	std::shared_ptr<ListNode> n1(new ListNode);
+//	std::shared_ptr<ListNode> n2(new ListNode);
+//	cout << n1.use_count() << endl;
+//	cout << n2.use_count() << endl;
+//
+//	//循环引用 -- 内存泄露 
+//	n1->_next = n2;
+//	n2->_prev = n1;
+//	cout << n1.use_count() << endl;
+//	cout << n2.use_count() << endl;
+//
+//	//weak_ptr不支持管理资源，不支持RAII 
+//	//weak_ptr是专门绑定shared_ptr，不增加他的引用计数，作为⼀些场景的辅助管理 
+//	std::weak_ptr<ListNode> wp(n1);
+//
+//	return 0;
+//}
