@@ -8,17 +8,76 @@ using namespace std;
 
 #include"HashTable.h"
 
-
 int main()
 {
-	unordered_map<string, string> um1 = { {"left","左边"},{"right","右边"},{"insert","插入"} };
-	um1["front"] = "前面";//插入
-	um1["insert"] = "插入元素";//修改
-	cout << um1["front"] << endl;
+	unordered_map<string, string> um = { {"left","左边"},{"right","右边"},{"insert","插入"} };
+	cout << um.load_factor() << endl;//负载因子
+	cout << um.max_load_factor() << endl;//最大的负载因子
 
+	cout << um.bucket_count() << endl;
+
+	um.rehash(20);//设置桶的数量
+	cout << um.bucket_count() << endl;
+
+	um.reserve(20);//更改容量
+	cout << um.bucket_count() << endl;
 
 	return 0;
 }
+
+
+
+//int main()
+//{
+//	unordered_map<string, string> um = { {"left","左边"},{"right","右边"},{"insert","插入"} };
+//	cout << um.bucket_count() << endl;//桶的数量
+//	cout << um.max_bucket_count() << endl;//桶的最大数量
+//	cout << um.bucket_size(0) << endl;//桶0的大小
+//	cout << um.bucket("left") << endl;//"left"所在的桶
+//
+//	return 0;
+//}
+
+//int main()
+//{
+//	unordered_map<string, string> um = { {"left","左边"},{"right","右边"},{"insert","插入"} };
+//	um.insert({ "back","后面" });//插入
+//	um.erase("right");//删除
+//
+//	for (auto e : um)
+//	{
+//		cout << e.first << ":" << e.second << endl;
+//	}
+//	
+//	return 0;
+//}
+
+
+//int main()
+//{
+//	unordered_map<string, string> um = { {"left","左边"},{"right","右边"},{"insert","插入"} };
+//
+//	auto it = um.find("left");//查找
+//	cout << it->first << ":" << it->second << endl;
+//
+//	return 0;
+//}
+
+
+//int main()
+//{
+//	unordered_map<string, string> um1 = { {"left","左边"},{"right","右边"},{"insert","插入"} };
+//	um1["front"] = "前面";//插入
+//	um1["insert"] = "插入元素";//修改
+//	cout << um1["front"] << endl;//访问
+//
+//	for (auto e : um1)
+//	{
+//		cout << e.first << ":" << e.second << endl;
+//	}
+//
+//	return 0;
+//}
 
 //int main()
 //{

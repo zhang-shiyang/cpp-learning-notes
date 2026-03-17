@@ -258,7 +258,7 @@ namespace zsy
 		string(const string& s)
 			:_str(nullptr)
 		{
-			cout << "string(const string& s)-拷贝构造" << endl;
+			cout << "string(const string& s) -- 拷贝构造" << endl;
 			reserve(s._capacity);
 			for (auto ch : s)
 			{
@@ -269,7 +269,7 @@ namespace zsy
 		//移动构造
 		string(string&& s)
 		{
-			cout << "string(string&& s)-移动构造" << endl;
+			cout << "string(string&& s) -- 移动构造" << endl;
 			//转移掠夺你的资源
 			swap(s);
 		}
@@ -277,7 +277,7 @@ namespace zsy
 		//拷贝赋值
 		string& operator=(const string& s)
 		{
-			cout << "string& operator=(const string& s)-赋值" << endl;
+			cout << "string& operator=(const string& s) -- 拷贝赋值" << endl;
 			if (this != &s)
 			{
 				_str[0] = '\0';
@@ -295,7 +295,7 @@ namespace zsy
 		//移动赋值
 		string& operator=(string&& s)
 		{
-			cout << "string& operator=(string&& s)-移动赋值" << endl;
+			cout << "string& operator=(string&& s) -- 移动赋值" << endl;
 			swap(s);
 
 			return *this;
@@ -421,3 +421,8 @@ int main()
 
 	return 0;
 }
+
+ void push_back (const value_type& val);
+ void push_back (value_type&& val);
+ iterator insert (const_iterator position, value_type&& val);
+ iterator insert (const_iterator position, const value_type& val);
