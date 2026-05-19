@@ -325,25 +325,149 @@
 //	return 0;
 //}
 
-#include<iostream>
+//#include<iostream>
+//
+//class Base
+//{
+//public:
+//	virtual void Fun1()
+//	{
+//		std::cout << "Fun1()" << std::endl;
+//	}
+//
+//protected:
+//	int _b = 1;
+//	char _ch = 'x';
+//};
+//
+//int main()
+//{
+//	Base b;
+//	std::cout << sizeof(b) << std::endl; // 12
+//
+//	return 0;
+//}
 
-class Base
-{
-public:
-	virtual void Fun1()
-	{
-		std::cout << "Fun1()" << std::endl;
-	}
 
-protected:
-	int _b = 1;
-	char _ch = 'x';
-};
+//#include <iostream>
+//#include <string>
+//
+//class Person 
+//{
+//public:
+//    virtual void BuyTicket() { std::cout << "买票-全价" << std::endl; }
+//private:
+//    std::string _name;
+//};
+//
+//class Student : public Person 
+//{
+//public:
+//    virtual void BuyTicket() { std::cout << "买票-打折" << std::endl; }
+//private:
+//    std::string _id;
+//};
+//
+//class Soldier : public Person 
+//{
+//public:
+//    virtual void BuyTicket() { std::cout << "买票-优先" << std::endl; }
+//private:
+//    std::string _codename;
+//};
+//
+//void Func(Person* ptr)
+//{
+//    ptr->BuyTicket(); // 运行时去对象虚表里找函数
+//}
+//
+//int main()
+//{
+//    Person ps;
+//    Student st;
+//    Soldier sr;
+//
+//    Func(&ps); // 全价
+//    Func(&st); // 打折
+//    Func(&sr); // 优先
+//
+//    return 0;
+//}
 
-int main()
-{
-	Base b;
-	std::cout << sizeof(b) << std::endl; // 12
 
-	return 0;
-}
+//#include <iostream>
+//
+//class Base
+//{
+//public:
+//	virtual void fun1() { std::cout << "Base::func1()" << std::endl; }
+//	virtual void fun2() { std::cout << "Base::func2()" << std::endl; }
+//	void func5() { std::cout << "Base::func5()" << std::endl; } // 普通函数，不入虚表
+//protected:
+//	int a = 1;
+//};
+//
+//class Derive :public Base
+//{
+//	virtual void fun1() { std::cout << "Derive::func1()" << std::endl; } // 重写
+//	virtual void fun3() { std::cout << "Derive::func3()" << std::endl; } // 子类独有虚函数
+//	void func4() { std::cout << "Derive::func4()" << std::endl; } // 普通函数
+//protected:
+//	int b = 2;
+//};
+//
+//int main()
+//{
+//	Base b1;
+//	Derive d;
+//	return 0;
+//}
+
+
+//#include <iostream>
+//#include <cstdio>
+//
+//class Base
+//{
+//public:
+//	virtual void func1() { std::cout << "Base::func1()" << std::endl; }
+//	virtual void func2() { std::cout << "Base::func2()" << std::endl; }
+//	void func5() { std::cout << "Base::func5()" << std::endl; }
+//protected:
+//	int a = 1;
+//};
+//
+//class Derive :public Base
+//{
+//	virtual void func1() { std::cout << "Derive::func1()" << std::endl; }
+//	virtual void func3() { std::cout << "Derive::func3()" << std::endl; }
+//};
+//
+//int main()
+//{
+//	int i = 0;
+//	static int j = 1;
+//	int* p1 = new int;
+//	const char* p2 = "xxxxxxxx";
+//
+//	// 打印内存分区地址
+//	printf("栈:       %p\n", &i);
+//	printf("静态区:   %p\n", &j);
+//	printf("堆:       %p\n", p1);
+//	printf("常量区:   %p\n", p2);
+//
+//	Base b;
+//	Derive d;
+//	Base* p3 = &b;
+//	Derive* p4 = &d;
+//
+//	// 打印虚表地址（对象前4字节是vfptr）
+//	printf("Base虚表:  %p\n", *(int*)p3);
+//	printf("Derive虚表:%p\n", *(int*)p4);
+//
+//	// 打印函数地址
+//	printf("虚函数地址:%p\n", &Base::func1);
+//	printf("普通函数地址:%p\n", &Base::func5);
+//
+//	return 0;
+//}
