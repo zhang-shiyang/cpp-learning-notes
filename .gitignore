@@ -1,32 +1,50 @@
-# Build and Release Folders
-bin-debug/
-bin-release/
-[Oo]bj/
-[Bb]in/
+# C / C++
 
-# Other files and folders
-.settings/
-
-# Executables
-*.swf
-*.air
-*.ipa
-*.apk
-
-#过滤掉不想要文件和文件夹
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
 *.exe
+*.out
+*.app
+*.gch
+*.pch
+*.pdb
+*.ilk
+*.ipch
+core
+core.*
+*.log
+
+# archives
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# IDE / build
+.vs/
+.idea/
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+build/
+output/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
 *.sln
 *.vcxproj
-*.filters
-*.user
+*.vcxproj.filters
+*.vcxproj.user
 *.suo
 *.db
-*.ipch
-Debug/
-.vs
-Release/
 
-# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
-# should NOT be excluded as they contain compiler settings and other important
-# information for Eclipse / Flash Builder.
-Gitee - 基于 Git 的代码托管和研发协作平台
+# OS
+.DS_Store
+Thumbs.db
